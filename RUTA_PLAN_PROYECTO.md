@@ -6,7 +6,7 @@
 
 **Carpeta del proyecto** `D:\arquitectura del software\hackaton`
 
-**Estado** Esqueleto local creado. Los casos de uso, las pruebas de la IA y los despliegues de entrega están pendientes.
+**Estado** Primer trámite de prueba implementado en local. Permite enviar una constancia ficticia, revisarla, aprobarla y consultar su código e historial. Los adjuntos, los demás casos de revisión, la IA y los despliegues de entrega están pendientes.
 
 RUTA será una plataforma web para orientar, registrar y dar seguimiento a trámites universitarios. El objetivo es que un estudiante pueda identificar el trámite, consultar sus requisitos, adjuntar documentos y saber qué pasó con su solicitud. El revisor podrá examinarla, solicitar una corrección y resolverla. La IA facilitará la orientación y el análisis documental. Las reglas del trámite y la decisión humana seguirán controlando el expediente.
 
@@ -229,4 +229,4 @@ Devpost publica el cierre para el **7 de diciembre de 2026 a las 5:00 p. m. EST*
 | 6 dic. | Preparar cuentas de prueba, video, capturas y documentación. Verificar la experiencia desde fuera de la red del equipo. |
 | 7 dic. | Revisar y enviar por Devpost antes del cierre. |
 
-**Lo primero** será confirmar los tres trámites y la rúbrica, definir la autenticación web y seleccionar el almacenamiento privado de PDF. Con eso se puede construir el primer flujo vertical y fijar después el contrato de Asistencia. El DEVLOG registrará lo implementado y las evidencias a medida que existan.
+**Siguiente paso.** Completar el primer trámite con adjuntos privados, confirmar los tres trámites y sus fuentes y cotejar la rúbrica. La sesión local ya funciona. El despliegue de la demo requiere resolver la autenticación entre el frontend y Django. El contrato de Asistencia se validará por separado.

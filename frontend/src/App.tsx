@@ -1,42 +1,54 @@
 import { useEffect, useState } from 'react'
-
-const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
-type Estado = 'consultando' | 'disponible' | 'indisponible'
-
-const mensajes: Record<Estado, string> = {
-  consultando: 'Comprobando la conexión con Trámites…',
-  disponible: 'Servicio de Trámites disponible.',
-  indisponible: 'El servicio de Trámites no está disponible.',
-}
+import Acceso from './Acceso'
+import MesaTramites from './MesaTramites'
+import { cerrarSesion, mensajeDeError, obtenerSesion } from './api'
+import type { Sesion } from './api'
 
 export default function App() {
-  const [estado, setEstado] = useState<Estado>('consultando')
+  const [sesion, setSesion] = useState<Sesion | null>(null)
+  const [error, setError] = useState('')
+  const [saliendo, setSaliendo] = useState(false)
 
   useEffect(() => {
-    const controller = new AbortController()
-
-    async function consultarSalud() {
-      try {
-        const respuesta = await fetch(apiBase + '/api/salud/', {
-          signal: controller.signal,
-        })
-        if (!respuesta.ok) throw new Error('No se pudo consultar Trámites.')
-        const datos = await respuesta.json()
-        setEstado(datos.estado === 'disponible' ? 'disponible' : 'indisponible')
-      } catch {
-        if (!controller.signal.aborted) setEstado('indisponible')
-      }
-    }
-
-    void consultarSalud()
-    return () => controller.abort()
+    obtenerSesion().then(setSesion).catch((error: unknown) => setError(mensajeDeError(error)))
   }, [])
 
+  async function salir() {
+    if (!sesion) return
+    setError('')
+    setSaliendo(true)
+    try {
+      setSesion(await cerrarSesion(sesion.csrf))
+    } catch (error) {
+      setError(mensajeDeError(error))
+    } finally {
+      setSaliendo(false)
+    }
+  }
+
   return (
-    <main>
-      <h1>RUTA</h1>
-      <p>Red Unificada de Trámites Asistidos</p>
-      <p role="status">{mensajes[estado]}</p>
-    </main>
+    <>
+      <header className="cabecera">
+        <div className="contenedor barra">
+          <a className="marca" href="/" aria-label="RUTA, inicio"><span>R</span>RUTA</a>
+          {sesion?.usuario && (
+            <div className="cuenta">
+              <span>{sesion.usuario}</span>
+              <button className="secundario" type="button" onClick={salir} disabled={saliendo}>
+                {saliendo ? 'Cerrando…' : 'Cerrar sesión'}
+              </button>
+            </div>
+          )}
+        </div>
+      </header>
+      <main className="contenedor">
+        {error && <p role="alert" className="error">{error}</p>}
+        {sesion ? (
+          sesion.usuario
+            ? <MesaTramites csrf={sesion.csrf} />
+            : <Acceso sesion={sesion} alIniciar={setSesion} />
+        ) : !error && <p role="status">Conectando con RUTA…</p>}
+      </main>
+    </>
   )
 }
