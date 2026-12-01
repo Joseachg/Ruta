@@ -1,0 +1,26 @@
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python y Django
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.sqlite3
+/backend/**/media/
+/backend/**/staticfiles/
+
+# Node y Vite
+node_modules/
+dist/
+coverage/
+
+# Archivos locales
+.DS_Store
+Thumbs.db
