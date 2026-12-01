@@ -29,8 +29,9 @@ h3 { font-size: 1rem; }
 .inicio, .espacio { display: grid; gap: 1.15rem; }
 .inicio { gap: clamp(1.5rem, 6vw, 5rem); align-items: center; }
 .espacio { margin-top: 1.75rem; align-items: start; }
+.columna { display: grid; gap: 1.15rem; min-width: 0; }
 .panel { display: grid; padding: clamp(1.15rem, 3vw, 1.7rem); background: white; border: 1px solid #cee0db; border-radius: 0.9rem; min-width: 0; }
-.formulario, .seguimiento { gap: 0.7rem; }
+.formulario, .seguimiento, .orientador { display: grid; gap: 0.7rem; }
 .panel h2 { margin-bottom: 0.45rem; }
 label, dt { font-size: 0.9rem; font-weight: 680; }
 input:not([type="checkbox"]), select, textarea { width: 100%; border: 1px solid var(--borde); border-radius: 0.45rem; padding: 0.6rem 0.68rem; color: inherit; background: white; font: inherit; }
@@ -44,6 +45,15 @@ button.secundario:hover:not(:disabled) { background: #e2f1ec; }
 .confirmacion { display: flex; align-items: baseline; gap: 0.52rem; }
 .confirmacion input { accent-color: var(--acento); }
 .ayuda { font-size: 0.9rem; color: var(--detalle); }
+.respuesta, .correccion { display: grid; gap: 0.65rem; padding: 0.9rem; background: #eff7f4; border: 1px solid #c8dfd8; border-radius: 0.55rem; min-width: 0; }
+.requisitos { display: grid; gap: 0.35rem; margin-block: 0.2rem 0.4rem; }
+.fuentes { margin: 0; padding-left: 1.15rem; font-size: 0.9rem; }
+.fuentes small { display: block; color: var(--detalle); }
+.fuentes a, .documento { color: var(--acento); overflow-wrap: anywhere; }
+button.enlace { padding: 0.15rem 0; border: 0; border-radius: 0; color: var(--acento); background: transparent; text-decoration: underline; }
+button.enlace:hover:not(:disabled) { background: transparent; color: #084941; }
+.observacion { background: #fff4e5; border-left: 3px solid #b16b27; margin-block: 0.45rem; padding: 0.45rem 0.65rem; overflow-wrap: anywhere; }
+.estado { display: inline-block; padding: 0.1rem 0.62rem; border-radius: 0.4rem; background: #e4f2ee; }
 .error { color: #8e271d; margin-block: 0.5rem; }
 .exito { color: #135d49; }
 .exito:empty { display: none; }

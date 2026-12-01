@@ -1,0 +1,53 @@
+{
+  "constancia-de-estudios-demo": {
+    "nombre": "Constancia de estudios",
+    "alcance": "Servicio SE7900D550 del TUPA de la UNAMBA. La ficha también identifica la constancia de estudiante para PRONABEC.",
+    "fuentes": {
+      "tupa2026": {
+        "titulo": "TUPA de la UNAMBA modificado en 2026 · Resolución Rectoral N.° 405-2026-R-UNAMBA",
+        "url": "https://cdn.www.gob.pe/uploads/document/file/10260369/8338331-tupa-modificada-2026.pdf?v=1783366203#page=209",
+        "ubicacion": "Página 209 del PDF (pág. 116 impresa), servicio SE7900D550",
+        "consulta": "2026-12-01"
+      },
+      "pagos": {
+        "titulo": "Portal de pagos virtuales de la UNAMBA",
+        "url": "https://www.unamba.edu.pe/pagos-virtuales/",
+        "ubicacion": "Tasas y Códigos de Pago UNAMBA, Constancia de Estudios",
+        "consulta": "2026-12-01"
+      }
+    },
+    "temas": {
+      "requisitos": {
+        "respuesta": "El TUPA de la UNAMBA pide presentar una solicitud y el comprobante de pago.",
+        "fuentes": [
+          "tupa2026"
+        ]
+      },
+      "costo": {
+        "respuesta": "El derecho de tramitación que figura en el TUPA es de S/ 10,00.",
+        "fuentes": [
+          "tupa2026"
+        ]
+      },
+      "plazo": {
+        "respuesta": "El plazo que indica el TUPA para este servicio es de tres días hábiles.",
+        "fuentes": [
+          "tupa2026"
+        ]
+      },
+      "canal": {
+        "respuesta": "La ficha indica atención presencial. Presenta la documentación en la Unidad de Trámite Documentario de la sede principal. Para consultas sobre el servicio, la ficha publica ssaa@unamba.edu.pe.",
+        "fuentes": [
+          "tupa2026"
+        ]
+      },
+      "codigo_pago": {
+        "respuesta": "El portal de pagos virtuales publica el concepto Constancia de Estudios con el código 01219. La ficha del TUPA muestra 1219 para el Banco de la Nación.",
+        "fuentes": [
+          "pagos",
+          "tupa2026"
+        ]
+      }
+    }
+  }
+}

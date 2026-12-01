@@ -1,0 +1,60 @@
+services:
+  - type: web
+    name: ruta-tramites
+    runtime: docker
+    plan: free
+    rootDir: backend/tramites
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/salud/
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: DJANGO_TRUST_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: RUTA_DATABASE_SSL
+        value: "1"
+      - key: RUTA_MIGRAR_AL_ARRANCAR
+        value: "1"
+      - key: RUTA_CARGAR_DEMO
+        value: "1"
+      - key: RUTA_DEMO_ESTUDIANTE_CLAVE
+        generateValue: true
+      - key: RUTA_DEMO_REVISOR_CLAVE
+        generateValue: true
+      - key: RUTA_ADJUNTOS_BACKEND
+        value: s3
+      - key: RUTA_S3_BUCKET
+        sync: false
+      - key: RUTA_S3_ENDPOINT_URL
+        sync: false
+      - key: RUTA_S3_REGION
+        sync: false
+      - key: RUTA_S3_ACCESS_KEY_ID
+        sync: false
+      - key: RUTA_S3_SECRET_ACCESS_KEY
+        sync: false
+
+  - type: web
+    name: ruta-asistencia
+    runtime: docker
+    plan: free
+    rootDir: backend/asistencia
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /salud
+    envVars:
+      - key: RUTA_ASISTENCIA_PROVEEDOR
+        value: groq
+      - key: GROQ_MODELO
+        value: openai/gpt-oss-20b
+      - key: GROQ_API_KEY
+        sync: false
+      - key: RUTA_ASISTENCIA_TOKEN
+        sync: false

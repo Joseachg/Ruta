@@ -8,6 +8,8 @@ from .dominio.solicitud import Estado
 ESTADOS = [
     (Estado.ENVIADA.value, "Enviada"),
     (Estado.EN_REVISION.value, "En revisión"),
+    (Estado.OBSERVADA.value, "Observada"),
+    (Estado.SUBSANADA.value, "Subsanada"),
     (Estado.APROBADA.value, "Aprobada"),
 ]
 
@@ -36,9 +38,22 @@ class EventoSolicitud(models.Model):
     solicitud = models.ForeignKey(Solicitud, related_name="historial", on_delete=models.PROTECT)
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     estado = models.CharField(max_length=16, choices=ESTADOS)
+    observacion = models.CharField(max_length=500, blank=True, default="")
+    intento = models.UUIDField(null=True, editable=False)
     ocurrido_en = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         verbose_name = "evento del historial"
         verbose_name_plural = "historial"
         ordering = ["ocurrido_en", "pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["solicitud", "intento"], name="evento_intento_solicitud"),
+        ]
+
+
+class AdjuntoSolicitud(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    evento = models.OneToOneField(EventoSolicitud, related_name="adjunto", on_delete=models.PROTECT)
+    nombre = models.CharField(max_length=255)
+    archivo = models.CharField(max_length=255)
+    sha256 = models.CharField(max_length=64)

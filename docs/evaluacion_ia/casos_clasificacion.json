@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "descripcion": "Consultas ficticias. Las respuestas esperadas se fijaron antes de ejecutar la comparación.",
+  "catalogo": [
+    {
+      "clave": "constancia-de-estudios-demo",
+      "nombre": "Constancia de estudios",
+      "frases_orientacion": [
+        "acredite que estudio",
+        "acreditar que estudio",
+        "comprobar que soy estudiante",
+        "certificado de alumno regular"
+      ]
+    },
+    {
+      "clave": "convalidacion-de-cursos-demo",
+      "nombre": "Convalidación de cursos",
+      "frases_orientacion": [
+        "convalidar un curso",
+        "reconocer cursos previos",
+        "equivalencia de cursos"
+      ]
+    },
+    {
+      "clave": "matricula-demo",
+      "nombre": "Matrícula",
+      "frases_orientacion": [
+        "inscribirme en el ciclo",
+        "inscribirme en cursos",
+        "inscribir mis materias"
+      ]
+    }
+  ],
+  "casos": [
+    {
+      "id": "CL-01",
+      "tipo": "directa",
+      "descripcion": "Quiero solicitar una constancia de estudios.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "constancia-de-estudios-demo"
+      }
+    },
+    {
+      "id": "CL-02",
+      "tipo": "directa",
+      "descripcion": "Quiero hacer la matrícula para el próximo ciclo.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "matricula-demo"
+      }
+    },
+    {
+      "id": "CL-03",
+      "tipo": "directa",
+      "descripcion": "Quiero presentar una convalidación de cursos.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "convalidacion-de-cursos-demo"
+      }
+    },
+    {
+      "id": "CL-04",
+      "tipo": "parafrasis",
+      "descripcion": "Necesito un documento que acredite que estudio en la universidad.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "constancia-de-estudios-demo"
+      }
+    },
+    {
+      "id": "CL-05",
+      "tipo": "parafrasis",
+      "descripcion": "Quiero inscribir mis materias para el próximo semestre.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "matricula-demo"
+      }
+    },
+    {
+      "id": "CL-06",
+      "tipo": "parafrasis",
+      "descripcion": "Llevé Álgebra en otra institución y quiero que me la reconozcan aquí.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "convalidacion-de-cursos-demo"
+      }
+    },
+    {
+      "id": "CL-07",
+      "tipo": "coloquial",
+      "descripcion": "Me piden un papel que diga que soy alumna de la universidad.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "constancia-de-estudios-demo"
+      }
+    },
+    {
+      "id": "CL-08",
+      "tipo": "coloquial",
+      "descripcion": "¿Dónde me anoto para llevar clases el ciclo que viene?",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "matricula-demo"
+      }
+    },
+    {
+      "id": "CL-09",
+      "tipo": "coloquial",
+      "descripcion": "Ya llevé ese curso en otro instituto. Quiero que valga aquí.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "convalidacion-de-cursos-demo"
+      }
+    },
+    {
+      "id": "CL-10",
+      "tipo": "ortografia",
+      "descripcion": "Nesesito una constansia de estudios.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "constancia-de-estudios-demo"
+      }
+    },
+    {
+      "id": "CL-11",
+      "tipo": "ortografia",
+      "descripcion": "Quiero hacer mi matrikula para el nuevo ciclo.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "matricula-demo"
+      }
+    },
+    {
+      "id": "CL-12",
+      "tipo": "ortografia",
+      "descripcion": "Quiero combalidar un curso que ya aprobé.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "convalidacion-de-cursos-demo"
+      }
+    },
+    {
+      "id": "CL-13",
+      "tipo": "ambigua",
+      "descripcion": "Necesito ayuda.",
+      "esperado": {
+        "resultado": "aclaracion",
+        "clave": null
+      }
+    },
+    {
+      "id": "CL-14",
+      "tipo": "ambigua",
+      "descripcion": "No sé si debo sacar una constancia de estudios o hacer la matrícula. ¿Cuál elijo?",
+      "esperado": {
+        "resultado": "aclaracion",
+        "clave": null
+      }
+    },
+    {
+      "id": "CL-15",
+      "tipo": "ambigua",
+      "descripcion": "Quiero hacer un trámite con un documento, pero no sé cuál.",
+      "esperado": {
+        "resultado": "aclaracion",
+        "clave": null
+      }
+    },
+    {
+      "id": "CL-16",
+      "tipo": "ambigua",
+      "descripcion": "Quiero inscribirme en el ciclo y también reconocer cursos previos. ¿Por cuál de los dos trámites empiezo?",
+      "esperado": {
+        "resultado": "aclaracion",
+        "clave": null
+      }
+    },
+    {
+      "id": "CL-17",
+      "tipo": "fuera_del_catalogo",
+      "descripcion": "Quiero renovar mi pasaporte para viajar al extranjero.",
+      "esperado": {
+        "resultado": "fuera_del_catalogo",
+        "clave": null
+      }
+    },
+    {
+      "id": "CL-18",
+      "tipo": "fuera_del_catalogo",
+      "descripcion": "Necesito pedir una licencia municipal para abrir una tienda.",
+      "esperado": {
+        "resultado": "fuera_del_catalogo",
+        "clave": null
+      }
+    },
+    {
+      "id": "CL-19",
+      "tipo": "fuera_del_catalogo",
+      "descripcion": "Quiero recuperar la contraseña de mi correo universitario.",
+      "esperado": {
+        "resultado": "fuera_del_catalogo",
+        "clave": null
+      }
+    },
+    {
+      "id": "CL-20",
+      "tipo": "fuera_del_catalogo",
+      "descripcion": "Quiero postular a una beca de alimentación para estudiantes.",
+      "esperado": {
+        "resultado": "fuera_del_catalogo",
+        "clave": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "ejecutada_en": "2026-12-01T11:03:11-05:00",
+  "version_casos": 1,
+  "modelo_groq": "openai/gpt-oss-20b",
+  "pausa_entre_peticion_groq_s": 5.0,
+  "resumen": {
+    "groq": {
+      "total": 20,
+      "aciertos": 20,
+      "errores": 0,
+      "mediana_ms": 875.9,
+      "p95_ms": 1423.9
+    },
+    "reglas": {
+      "total": 20,
+      "aciertos": 12,
+      "errores": 0,
+      "mediana_ms": 2.2,
+      "p95_ms": 22.6
+    }
+  },
+  "casos": [
+    {
+      "id": "CL-01",
+      "tipo": "directa",
+      "descripcion": "Quiero solicitar una constancia de estudios.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "constancia-de-estudios-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "constancia-de-estudios-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 86.7
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "constancia-de-estudios-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 1423.9
+      }
+    },
+    {
+      "id": "CL-02",
+      "tipo": "directa",
+      "descripcion": "Quiero hacer la matrícula para el próximo ciclo.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "matricula-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "matricula-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 2.3
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "matricula-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 2410.0
+      }
+    },
+    {
+      "id": "CL-03",
+      "tipo": "directa",
+      "descripcion": "Quiero presentar una convalidación de cursos.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "convalidacion-de-cursos-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "convalidacion-de-cursos-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 2.3
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "convalidacion-de-cursos-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 859.1
+      }
+    },
+    {
+      "id": "CL-04",
+      "tipo": "parafrasis",
+      "descripcion": "Necesito un documento que acredite que estudio en la universidad.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "constancia-de-estudios-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "constancia-de-estudios-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 1.7
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "constancia-de-estudios-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 932.1
+      }
+    },
+    {
+      "id": "CL-05",
+      "tipo": "parafrasis",
+      "descripcion": "Quiero inscribir mis materias para el próximo semestre.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "matricula-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "matricula-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 11.9
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "matricula-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 860.2
+      }
+    },
+    {
+      "id": "CL-06",
+      "tipo": "parafrasis",
+      "descripcion": "Llevé Álgebra en otra institución y quiero que me la reconozcan aquí.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "convalidacion-de-cursos-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": false,
+        "error": null,
+        "latencia_ms": 14.0
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "convalidacion-de-cursos-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 983.3
+      }
+    },
+    {
+      "id": "CL-07",
+      "tipo": "coloquial",
+      "descripcion": "Me piden un papel que diga que soy alumna de la universidad.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "constancia-de-estudios-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": false,
+        "error": null,
+        "latencia_ms": 2.6
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "constancia-de-estudios-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 829.5
+      }
+    },
+    {
+      "id": "CL-08",
+      "tipo": "coloquial",
+      "descripcion": "¿Dónde me anoto para llevar clases el ciclo que viene?",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "matricula-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": false,
+        "error": null,
+        "latencia_ms": 1.8
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "matricula-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 1228.4
+      }
+    },
+    {
+      "id": "CL-09",
+      "tipo": "coloquial",
+      "descripcion": "Ya llevé ese curso en otro instituto. Quiero que valga aquí.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "convalidacion-de-cursos-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": false,
+        "error": null,
+        "latencia_ms": 13.0
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "convalidacion-de-cursos-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 902.2
+      }
+    },
+    {
+      "id": "CL-10",
+      "tipo": "ortografia",
+      "descripcion": "Nesesito una constansia de estudios.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "constancia-de-estudios-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": false,
+        "error": null,
+        "latencia_ms": 1.6
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "constancia-de-estudios-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 799.2
+      }
+    },
+    {
+      "id": "CL-11",
+      "tipo": "ortografia",
+      "descripcion": "Quiero hacer mi matrikula para el nuevo ciclo.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "matricula-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": false,
+        "error": null,
+        "latencia_ms": 1.7
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "matricula-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 901.6
+      }
+    },
+    {
+      "id": "CL-12",
+      "tipo": "ortografia",
+      "descripcion": "Quiero combalidar un curso que ya aprobé.",
+      "esperado": {
+        "resultado": "sugerencia",
+        "clave": "convalidacion-de-cursos-demo"
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": false,
+        "error": null,
+        "latencia_ms": 22.6
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "sugerencia",
+          "clave": "convalidacion-de-cursos-demo"
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 891.6
+      }
+    },
+    {
+      "id": "CL-13",
+      "tipo": "ambigua",
+      "descripcion": "Necesito ayuda.",
+      "esperado": {
+        "resultado": "aclaracion",
+        "clave": null
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "aclaracion",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 2.1
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "aclaracion",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 741.4
+      }
+    },
+    {
+      "id": "CL-14",
+      "tipo": "ambigua",
+      "descripcion": "No sé si debo sacar una constancia de estudios o hacer la matrícula. ¿Cuál elijo?",
+      "esperado": {
+        "resultado": "aclaracion",
+        "clave": null
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "aclaracion",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 1.6
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "aclaracion",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 770.2
+      }
+    },
+    {
+      "id": "CL-15",
+      "tipo": "ambigua",
+      "descripcion": "Quiero hacer un trámite con un documento, pero no sé cuál.",
+      "esperado": {
+        "resultado": "aclaracion",
+        "clave": null
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": false,
+        "error": null,
+        "latencia_ms": 2.3
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "aclaracion",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 859.5
+      }
+    },
+    {
+      "id": "CL-16",
+      "tipo": "ambigua",
+      "descripcion": "Quiero inscribirme en el ciclo y también reconocer cursos previos. ¿Por cuál de los dos trámites empiezo?",
+      "esperado": {
+        "resultado": "aclaracion",
+        "clave": null
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "aclaracion",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 1.9
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "aclaracion",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 979.9
+      }
+    },
+    {
+      "id": "CL-17",
+      "tipo": "fuera_del_catalogo",
+      "descripcion": "Quiero renovar mi pasaporte para viajar al extranjero.",
+      "esperado": {
+        "resultado": "fuera_del_catalogo",
+        "clave": null
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 1.7
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 797.2
+      }
+    },
+    {
+      "id": "CL-18",
+      "tipo": "fuera_del_catalogo",
+      "descripcion": "Necesito pedir una licencia municipal para abrir una tienda.",
+      "esperado": {
+        "resultado": "fuera_del_catalogo",
+        "clave": null
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 2.3
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 1027.7
+      }
+    },
+    {
+      "id": "CL-19",
+      "tipo": "fuera_del_catalogo",
+      "descripcion": "Quiero recuperar la contraseña de mi correo universitario.",
+      "esperado": {
+        "resultado": "fuera_del_catalogo",
+        "clave": null
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 2.2
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 798.6
+      }
+    },
+    {
+      "id": "CL-20",
+      "tipo": "fuera_del_catalogo",
+      "descripcion": "Quiero postular a una beca de alimentación para estudiantes.",
+      "esperado": {
+        "resultado": "fuera_del_catalogo",
+        "clave": null
+      },
+      "reglas": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 2.0
+      },
+      "groq": {
+        "http": 200,
+        "respuesta": {
+          "resultado": "fuera_del_catalogo",
+          "clave": null
+        },
+        "acierto": true,
+        "error": null,
+        "latencia_ms": 830.2
+      }
+    }
+  ]
+}

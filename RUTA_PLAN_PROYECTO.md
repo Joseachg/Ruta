@@ -6,7 +6,7 @@
 
 **Carpeta del proyecto** `D:\arquitectura del software\hackaton`
 
-**Estado** Primer trámite de prueba implementado en local. Permite enviar una constancia ficticia, revisarla, aprobarla y consultar su código e historial. Los adjuntos, los demás casos de revisión, la IA y los despliegues de entrega están pendientes.
+**Estado** React cubre orientación, envío con PDF privado, seguimiento y corrección. Django Admin permite revisar y resolver. Asistencia clasifica tres trámites de prueba y ofrece orientación oficial para la constancia de estudios. Se completó la primera evaluación de clasificación con Groq y reglas. La publicación de la demo, el análisis automático de PDF y el despliegue académico quedan pendientes.
 
 RUTA será una plataforma web para orientar, registrar y dar seguimiento a trámites universitarios. El objetivo es que un estudiante pueda identificar el trámite, consultar sus requisitos, adjuntar documentos y saber qué pasó con su solicitud. El revisor podrá examinarla, solicitar una corrección y resolverla. La IA facilitará la orientación y el análisis documental. Las reglas del trámite y la decisión humana seguirán controlando el expediente.
 
@@ -151,9 +151,13 @@ El objetivo es **US$0 dentro de las cuotas disponibles**. El costo de AWS depend
 
 Asistencia tendrá tres usos previstos: sugerir el tipo de trámite, orientar con fuentes y señalar posibles inconsistencias en PDF con texto extraíble. La recuperación aumentada por generación (RAG) preparará fuentes públicas versionadas, recuperará fragmentos relevantes y entregará al modelo solo el contexto necesario. Si falta evidencia, el sistema indicará la limitación. Los adjuntos de estudiantes se tratarán por separado del corpus.
 
+La orientación actual recupera una ficha oficial del corpus local y construye la respuesta con datos revisados. Cubre el servicio `SE7900D550` en el TUPA de 2026. El endpoint devuelve `sin_evidencia` para preguntas fuera de cobertura. [Ficha oficial](https://cdn.www.gob.pe/uploads/document/file/10260369/8338331-tupa-modificada-2026.pdf?v=1783366203#page=209)
+
 Las reglas de autorización y los requisitos obligatorios se aplicarán en Trámites. En la demo se usarán documentos ficticios o anonimizados. El análisis automático señalará cuándo un PDF escaneado necesita revisión humana. Los textos de fuentes y documentos se tratarán como datos. Se limitarán llamadas y tokens y se mantendrá la selección manual cuando el proveedor falle o agote su cuota.
 
 ### 5.1 Veinte casos del modelo y del flujo asistido
+
+La [primera evaluación ejecutada](docs/evaluacion_ia/RESULTADOS_CLASIFICACION.md) cubrió 20 consultas ficticias de clasificación. Groq acertó 20 y las reglas locales 12. La matriz siguiente incluye además casos de orientación con fuentes y revisión documental que se ejecutarán cuando esas funciones estén disponibles.
 
 A, B y C representan los tres trámites que seleccione el equipo. Los casos son un diseño de evaluación. Sus entradas concretas, fuentes y resultados se registrarán al ejecutarlos.
 
@@ -229,4 +233,4 @@ Devpost publica el cierre para el **7 de diciembre de 2026 a las 5:00 p. m. EST*
 | 6 dic. | Preparar cuentas de prueba, video, capturas y documentación. Verificar la experiencia desde fuera de la red del equipo. |
 | 7 dic. | Revisar y enviar por Devpost antes del cierre. |
 
-**Siguiente paso.** Completar el primer trámite con adjuntos privados, confirmar los tres trámites y sus fuentes y cotejar la rúbrica. La sesión local ya funciona. El despliegue de la demo requiere resolver la autenticación entre el frontend y Django. El contrato de Asistencia se validará por separado.
+**Siguiente paso.** Vincular el repositorio y las cuentas de los proveedores para publicar la demo. Están preparados el proxy de mismo origen y la configuración para Supabase Storage privado. Después de publicar, ejecutar el flujo desde otra red. La [guía de publicación](infra/DEMO_PUBLICA.md) registra los pasos.

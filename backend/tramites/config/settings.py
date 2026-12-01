@@ -70,7 +70,7 @@ TEMPLATES = [
 ]
 
 if os.getenv("DATABASE_URL"):
-    DATABASES = {"default": dj_database_url.config()}
+    DATABASES = {"default": dj_database_url.config(ssl_require=os.getenv("RUTA_DATABASE_SSL") == "1")}
 else:
     DATABASES = {
         "default": {
@@ -98,6 +98,38 @@ TIME_ZONE = "America/Lima"
 USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    "adjuntos_privados": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {
+            "location": os.getenv("RUTA_ADJUNTOS_DIR") or BASE_DIR / "media",
+        },
+    },
+}
+if os.getenv("RUTA_ADJUNTOS_BACKEND") == "s3":
+    parametros_s3 = {
+        "access_key": "RUTA_S3_ACCESS_KEY_ID",
+        "secret_key": "RUTA_S3_SECRET_ACCESS_KEY",
+        "bucket_name": "RUTA_S3_BUCKET",
+        "endpoint_url": "RUTA_S3_ENDPOINT_URL",
+        "region_name": "RUTA_S3_REGION",
+    }
+    opciones_s3 = {opcion: os.getenv(variable, "") for opcion, variable in parametros_s3.items()}
+    faltantes = [variable for opcion, variable in parametros_s3.items() if not opciones_s3[opcion]]
+    if faltantes:
+        raise ImproperlyConfigured("Configura el almacenamiento privado: " + ", ".join(faltantes))
+    STORAGES["adjuntos_privados"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            **opciones_s3,
+            "addressing_style": "path",
+            "signature_version": "s3v4",
+            "default_acl": None,
+            "file_overwrite": False,
+        },
+    }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
