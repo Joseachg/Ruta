@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>{{ solicitud.tramite }} · {{ solicitud.codigo }}</p>
+<p>Estado actual: {{ solicitud.get_estado_display }}</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="submit-row">
+    <a href="{{ volver }}">Volver a la solicitud</a>
+    <input type="submit" value="{{ title }}" class="default">
+  </div>
+</form>
+{% endblock %}

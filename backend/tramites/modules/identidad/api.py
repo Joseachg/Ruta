@@ -7,10 +7,12 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_http_methods, require_POST
 
+from .permisos import es_estudiante
+
 
 def datos_sesion(request):
     return {
-        "usuario": request.user.get_username() if request.user.is_authenticated else None,
+        "usuario": request.user.get_username() if es_estudiante(request.user) else None,
         "csrf": get_token(request),
     }
 
@@ -36,6 +38,11 @@ def sesion(request):
     cuenta = authenticate(request, username=usuario, password=clave)
     if cuenta is None:
         return JsonResponse({"detail": "Usuario o contraseña incorrectos."}, status=401)
+    if not es_estudiante(cuenta):
+        return JsonResponse(
+            {"detail": "Esta cuenta es de revisión. Inicia sesión en Django Admin."},
+            status=403,
+        )
 
     login(request, cuenta)
     return JsonResponse(datos_sesion(request))
@@ -45,5 +52,6 @@ def sesion(request):
 @require_POST
 @csrf_protect
 def cerrar_sesion(request):
-    logout(request)
+    if es_estudiante(request.user):
+        logout(request)
     return JsonResponse(datos_sesion(request))

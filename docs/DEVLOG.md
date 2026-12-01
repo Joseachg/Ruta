@@ -18,6 +18,8 @@ Se revisó la ficha del servicio SE7900D550 en el anexo escaneado del TUPA de 20
 
 Se integró en React la sugerencia opcional, la fuente oficial, el envío con PDF, la observación y la corrección. En Chrome, con PostgreSQL aislado y una vista de 390 píxeles, se verificaron las descargas autorizadas, el bloqueo sin sesión, la aprobación con el mismo código y el envío manual con Asistencia detenida. Se prepararon las funciones de Cloudflare Pages, el Blueprint de Render y la configuración del bucket privado de Supabase. La publicación y la prueba externa siguen pendientes hasta vincular el repositorio y las cuentas.
 
+Después de la prueba local, se separó el acceso por rol, se documentaron direcciones locales distintas para las dos sesiones y se agregaron las acciones de revisión y aprobación al detalle de Django Admin. El portal actualiza el expediente al volver a la pestaña. Pasaron trece pruebas en PostgreSQL y se verificó en Chrome que ambas cuentas conservan sesiones independientes y que el estado avanza hasta Aprobada. Gunicorn respondió con HTTP 200 en la prueba de concurrencia que antes se bloqueaba ante una conexión ociosa.
+
 ## 26 de noviembre de 2026
 
 Se creó la estructura de React, Trámites y Asistencia. El primer punto de integración es la consulta de salud de Trámites desde React. Los casos de uso del dominio se incorporarán a partir del primer trámite.

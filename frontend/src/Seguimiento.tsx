@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { descargarAdjunto, errorDePdf, mensajeDeError, obtenerSolicitud, subsanarSolicitud } from './api'
 import type { Solicitud } from './api'
@@ -55,6 +55,24 @@ function Detalle({ csrf, solicitud, alActualizar }: {
   const [actualizando, setActualizando] = useState(false)
   const [error, setError] = useState('')
   const [aviso, setAviso] = useState('')
+  const codigo = solicitud.codigo
+
+  useEffect(() => {
+    let activo = true
+    const alVolver = () => {
+      if (document.visibilityState !== 'visible') return
+      obtenerSolicitud(codigo).then((actual) => {
+        if (activo) alActualizar(actual)
+      }).catch(() => {
+        // El botón permite reintentar y muestra el error si la consulta falla.
+      })
+    }
+    window.addEventListener('focus', alVolver)
+    return () => {
+      activo = false
+      window.removeEventListener('focus', alVolver)
+    }
+  }, [codigo, alActualizar])
 
   async function actualizar() {
     setActualizando(true)

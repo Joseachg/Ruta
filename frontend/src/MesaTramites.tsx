@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { mensajeDeError, obtenerCatalogo, obtenerSolicitudes } from './api'
 import type { Solicitud, Tramite } from './api'
 import NuevaSolicitud from './NuevaSolicitud'
@@ -33,11 +33,11 @@ export default function MesaTramites({ csrf }: { csrf: string }) {
     setCodigo(solicitud.codigo)
   }
 
-  function alActualizar(solicitud: Solicitud) {
+  const alActualizar = useCallback((solicitud: Solicitud) => {
     setSolicitudes((actuales) => actuales.map((item) =>
       item.codigo === solicitud.codigo && solicitud.historial.length >= item.historial.length ? solicitud : item
     ))
-  }
+  }, [])
 
   if (cargando) return <p role="status">Cargando tus trámites…</p>
   if (error) return <p role="alert" className="error">{error} Recarga la página para reintentar.</p>

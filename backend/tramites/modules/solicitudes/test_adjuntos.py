@@ -43,7 +43,8 @@ class AdjuntosPrivadosTests(TestCase):
     def setUpTestData(cls):
         usuarios = get_user_model()
         cls.estudiante = usuarios.objects.create_user(username="titular")
-        cls.otro = usuarios.objects.create_user(username="otro", is_staff=True)
+        cls.otro = usuarios.objects.create_user(username="otro")
+        cls.staff = usuarios.objects.create_user(username="staff-sin-permisos", is_staff=True)
         cls.revisor = usuarios.objects.create_user(username="revisor", is_staff=True)
         cls.revisor.user_permissions.add(Permission.objects.get(codename="change_solicitud"))
         cls.tramite = Tramite.objects.create(clave="constancia", nombre="Constancia de estudios")
@@ -104,9 +105,10 @@ class AdjuntosPrivadosTests(TestCase):
         url_admin = reverse("admin:solicitudes_descargar_adjunto", args=[codigo, adjunto["id"]])
         url_observar = reverse("admin:solicitudes_observar", args=[codigo])
         self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertEqual(self.subsanar(codigo, self.archivo()).status_code, 404)
+        self.client.force_login(self.staff)
         self.assertEqual(self.client.get(url_admin).status_code, 403)
         self.assertEqual(self.client.get(url_observar).status_code, 403)
-        self.assertEqual(self.subsanar(codigo, self.archivo()).status_code, 404)
 
         self.client.force_login(self.revisor)
         self.assertEqual(self.accion(codigo, "iniciar_revision").status_code, 302)

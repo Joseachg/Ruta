@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied
+from django.http import Http404, HttpResponseNotAllowed
 from django.shortcuts import get_object_or_404, redirect
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
@@ -20,6 +21,12 @@ class ObservacionForm(forms.Form):
         max_length=500,
         widget=forms.Textarea(attrs={"rows": 4}),
     )
+
+
+ACCIONES_DE_EXPEDIENTE = {
+    "poner-en-revision": (Estado.EN_REVISION, "Poner en revisión"),
+    "aprobar": (Estado.APROBADA, "Aprobar solicitud"),
+}
 
 
 class HistorialInline(admin.TabularInline):
@@ -61,6 +68,11 @@ class SolicitudAdmin(admin.ModelAdmin):
     def get_urls(self):
         return [
             path(
+                "<uuid:codigo>/accion/<slug:accion>/",
+                self.admin_site.admin_view(self.confirmar_accion),
+                name="solicitudes_confirmar_accion",
+            ),
+            path(
                 "<uuid:codigo>/observar/",
                 self.admin_site.admin_view(self.registrar_observacion),
                 name="solicitudes_observar",
@@ -74,14 +86,57 @@ class SolicitudAdmin(admin.ModelAdmin):
 
     def get_readonly_fields(self, request, obj=None):
         campos = super().get_readonly_fields(request, obj)
-        if obj and obj.estado == Estado.EN_REVISION and self.has_change_permission(request, obj):
-            return (*campos, "enlace_observacion")
+        if obj and self.has_change_permission(request, obj):
+            if obj.estado in (Estado.ENVIADA, Estado.SUBSANADA):
+                return ("enlace_revision", *campos)
+            if obj.estado == Estado.EN_REVISION:
+                return ("enlace_aprobacion", "enlace_observacion", *campos)
         return campos
+
+    def enlace_accion(self, solicitud, accion):
+        url = reverse("admin:solicitudes_confirmar_accion", args=[solicitud.pk, accion])
+        return format_html('<a class="button" href="{}">{}</a>', url, ACCIONES_DE_EXPEDIENTE[accion][1])
+
+    @admin.display(description="Siguiente acción")
+    def enlace_revision(self, solicitud):
+        return self.enlace_accion(solicitud, "poner-en-revision")
+
+    @admin.display(description="Resolución")
+    def enlace_aprobacion(self, solicitud):
+        return self.enlace_accion(solicitud, "aprobar")
 
     @admin.display(description="Observación")
     def enlace_observacion(self, solicitud):
         url = reverse("admin:solicitudes_observar", args=[solicitud.pk])
         return format_html('<a href="{}">Registrar observación</a>', url)
+
+    def confirmar_accion(self, request, codigo, accion):
+        if request.method not in ("GET", "POST"):
+            return HttpResponseNotAllowed(["GET", "POST"])
+        seleccion = ACCIONES_DE_EXPEDIENTE.get(accion)
+        if seleccion is None:
+            raise Http404
+        solicitud = get_object_or_404(self.get_queryset(request), pk=codigo)
+        if not self.has_change_permission(request, solicitud):
+            raise PermissionDenied
+
+        destino, titulo = seleccion
+        if request.method == "POST":
+            try:
+                revisar(SolicitudesDjango(), codigo, destino, request.user.pk)
+            except TransicionInvalida as error:
+                self.message_user(request, str(error), messages.WARNING)
+            else:
+                self.message_user(request, "Estado actualizado.", messages.SUCCESS)
+            return redirect("admin:solicitudes_solicitud_change", codigo)
+
+        context = {
+            **self.admin_site.each_context(request),
+            "title": titulo,
+            "solicitud": solicitud,
+            "volver": reverse("admin:solicitudes_solicitud_change", args=[codigo]),
+        }
+        return TemplateResponse(request, "admin/solicitudes/confirmar_accion.html", context)
 
     def registrar_observacion(self, request, codigo):
         solicitud = get_object_or_404(self.get_queryset(request), pk=codigo)

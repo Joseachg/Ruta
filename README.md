@@ -25,7 +25,7 @@ docker compose exec tramites python manage.py cargar_catalogo_demo
 
 - Web en [localhost:15173](http://localhost:15173/). Ajusta `RUTA_WEB_PORT` en `.env` si está ocupado.
 - Estado de Trámites en [localhost:8000/api/salud/](http://localhost:8000/api/salud/).
-- Django Admin en [localhost:8000/admin/](http://localhost:8000/admin/). Crea una cuenta local con `docker compose exec tramites python manage.py createsuperuser`.
+- Django Admin en [127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/). Usa esa dirección para revisar y `localhost:15173` para el estudiante. Así el navegador conserva las dos sesiones por separado. Crea una cuenta de administración local con `docker compose exec tramites python manage.py createsuperuser`.
 - Estado de Asistencia en [localhost:8001/salud](http://localhost:8001/salud).
 - PostgreSQL de Compose en `127.0.0.1:15432` para pgAdmin. Si ese puerto está ocupado, ajusta `POSTGRES_DOCKER_PORT` en `.env`. Django se conecta dentro de Docker a `postgres:5432`.
 
@@ -34,9 +34,9 @@ docker compose exec tramites python manage.py cargar_catalogo_demo
 1. Crea el superusuario local e ingresa a Django Admin. En **Usuarios**, crea una cuenta de estudiante sin acceso al administrador y asigna una contraseña de prueba.
 2. En la web, inicia sesión como estudiante. Describe lo que necesitas, usa la sugerencia o elige **Constancia de estudios** manualmente. Consulta los requisitos y abre el enlace oficial al TUPA.
 3. Escribe un motivo ficticio, adjunta un PDF de práctica y confirma el envío. Guarda el código de seguimiento.
-4. En Django Admin, abre **Solicitudes** y ejecuta **Poner en revisión**. Abre el expediente y usa **Registrar observación**.
+4. En Django Admin, abre **Solicitudes** y entra al expediente. Pulsa **Poner en revisión** y confirma. El detalle mostrará **Registrar observación** y **Aprobar solicitud**.
 5. En la web del estudiante, pulsa **Actualizar estado**, lee la observación y envía otro PDF desde **Entrega la corrección**. Comprueba que el código se mantiene.
-6. Pon el expediente otra vez en revisión y apruébalo desde Django Admin. En la web, verifica el estado **Aprobada** y que ambas versiones se puedan descargar.
+6. Pon el expediente otra vez en revisión y pulsa **Aprobar solicitud** en el detalle. Al volver a la pestaña del estudiante se actualizará el seguimiento. También puedes pulsar **Actualizar estado**.
 7. Para probar el flujo manual, detén Asistencia con `docker compose stop asistencia` y envía una solicitud seleccionando el trámite. Reactiva el servicio con `docker compose start asistencia`.
 
 Si quieres una cuenta revisora separada del administrador, activa el acceso al sitio de administración y concédele el permiso **Can change solicitud**, además del permiso de consulta si corresponde. Las acciones están restringidas por ese permiso y por el estado de la solicitud.

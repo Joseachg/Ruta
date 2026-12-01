@@ -16,7 +16,9 @@ class PrimerTramiteTests(TestCase):
         usuarios = get_user_model()
         cls.estudiante = usuarios.objects.create_user(username="estudiante", password="clave-de-prueba")
         cls.otro = usuarios.objects.create_user(username="otro")
-        cls.revisor = usuarios.objects.create_user(username="revisor", is_staff=True)
+        cls.revisor = usuarios.objects.create_user(
+            username="revisor", password="clave-de-revision", is_staff=True,
+        )
         cls.revisor.user_permissions.add(Permission.objects.get(codename="change_solicitud"))
         cls.tramite = Tramite.objects.create(clave="constancia-demo", nombre="Constancia de estudios")
 
@@ -93,6 +95,50 @@ class PrimerTramiteTests(TestCase):
         self.client.force_login(cuenta)
         self.assertEqual(self.revisar(codigo, "iniciar_revision").status_code, 403)
         self.assertEqual(Solicitud.objects.get(pk=codigo).estado, "enviada")
+
+    def test_portal_y_admin_restringen_las_cuentas_por_rol(self):
+        portal = Client()
+        url_sesion = reverse("sesion")
+        rechazo = portal.post(
+            url_sesion, {"usuario": "revisor", "clave": "clave-de-revision"},
+            content_type="application/json",
+        )
+        self.assertEqual(rechazo.status_code, 403)
+        self.assertIsNone(portal.get(url_sesion).json()["usuario"])
+
+        admin = Client()
+        ingreso = admin.post(
+            reverse("admin:login"), {"username": "estudiante", "password": "clave-de-prueba"},
+        )
+        self.assertEqual(ingreso.status_code, 200)
+        self.assertNotIn("_auth_user_id", admin.session)
+
+        portal.force_login(self.revisor)
+        self.assertIsNone(portal.get(url_sesion).json()["usuario"])
+        self.assertEqual(portal.get(reverse("solicitudes")).status_code, 403)
+        self.assertEqual(portal.get(reverse("catalogo")).status_code, 403)
+
+    def test_el_detalle_guia_al_revisor_hasta_la_aprobacion(self):
+        self.client.force_login(self.estudiante)
+        codigo = self.enviar().json()["codigo"]
+        detalle = reverse("admin:solicitudes_solicitud_change", args=[codigo])
+        empezar = reverse("admin:solicitudes_confirmar_accion", args=[codigo, "poner-en-revision"])
+        aprobar = reverse("admin:solicitudes_confirmar_accion", args=[codigo, "aprobar"])
+        self.client.force_login(self.revisor)
+
+        vista = self.client.get(detalle)
+        self.assertContains(vista, empezar)
+        self.assertNotContains(vista, aprobar)
+        self.assertEqual(self.client.get(empezar).status_code, 200)
+        self.assertEqual(Solicitud.objects.get(pk=codigo).estado, "enviada")
+        self.client.post(aprobar)
+        self.assertEqual(Solicitud.objects.get(pk=codigo).estado, "enviada")
+        self.assertRedirects(self.client.post(empezar), detalle)
+        self.assertContains(self.client.get(detalle), aprobar)
+
+        self.assertRedirects(self.client.post(aprobar), detalle)
+        self.assertEqual(Solicitud.objects.get(pk=codigo).estado, "aprobada")
+        self.assertNotContains(self.client.get(detalle), aprobar)
 
     def test_rechaza_tramite_inactivo_o_motivo_vacio(self):
         self.client.force_login(self.estudiante)

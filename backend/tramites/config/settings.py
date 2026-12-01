@@ -133,5 +133,5 @@ if os.getenv("RUTA_ADJUNTOS_BACKEND") == "s3":
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
-    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_PERMISSION_CLASSES": ["modules.identidad.permisos.EsEstudiante"],
 }
