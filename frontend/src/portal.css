@@ -1,0 +1,80 @@
+.menu-portal {
+  display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; border-bottom: 1px solid var(--division);
+  margin: -.65rem 0 1.65rem;
+}
+.menu-portal button {
+  padding: .75rem .35rem; background: transparent; color: var(--detalle); font-size: .92rem;
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0;
+}
+.menu-portal button:last-child { margin-left: auto; }
+.menu-portal button[aria-current], .menu-portal button:hover:not(:disabled) {
+  background: var(--acento-suave); color: var(--acento); border-color: var(--acento);
+}
+.menu-portal .cantidad, .novedad { color: white; background: #97451f; }
+.novedad { display: inline-block; font-size: .73rem; margin-right: .45rem; padding: .15rem .4rem; border-radius: .18rem; }
+.resumen-ficha { background: #e4f1e9; border: none; border-top: 3px solid var(--acento); gap: .45rem; }
+.resumen-ficha h2, .ficha h2 { font: 570 1.65rem/1.2 var(--serif); overflow-wrap: anywhere; }
+.fila-portal {
+  display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; width: 100%;
+  text-align: left; gap: .8rem; background: transparent; color: var(--tinta); padding: 1rem .4rem;
+  border: none; border-radius: 0; border-bottom: 1px solid var(--division);
+}
+.fila-portal svg { width: 1.1rem; color: var(--acento); }
+.fila-portal small, .lista-tipos small { display: block; color: var(--detalle); font-weight: 500; margin-top: .25rem; }
+.fila-portal:hover:not(:disabled), .totales button:hover:not(:disabled), .lista-tipos [aria-pressed=true] { background: var(--acento-suave); }
+.actividad, .ficha, .gestion > *, .archivos > *, .campos-perfil label, .curso label { min-width: 0; overflow-wrap: anywhere; }
+.totales {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(10rem,100%),1fr)); margin: .8rem 0 1.65rem;
+  border-block: 1px solid var(--division);
+}
+.totales button { display: grid; width: 100%; justify-items: start; background: transparent; color: var(--tinta); padding: 1rem; }
+.totales strong { font: 520 2.6rem/1.4 var(--serif); }
+.gestion { display: grid; grid-template-columns: minmax(14rem,1fr) minmax(0,3fr); gap: 1.2rem; align-items: start; }
+.lista-tipos { display: grid; gap: .45rem; }
+.lista-tipos button { text-align: left; width: 100%; }
+.lista-tipos button[aria-pressed=true] { border-color: var(--acento); }
+.campos-perfil, .curso { display: grid; gap: .65rem; padding: 0; border: 0; margin: 0; min-width: 0; }
+.campos-perfil { grid-template-columns: 2fr 1fr; border-bottom: 1px solid var(--division); padding-bottom: 1rem; }
+.curso { align-items: end; grid-template-columns: 1.2fr 3fr 1fr 1fr auto; }
+.gestion input, .gestion select, .gestion textarea { margin-top: .32rem; font-weight: 450; font-size: 1rem; }
+.curso button { color: #973424; }
+.ficha { padding: .65rem 0 1rem; }
+.ficha table { margin-top: 1rem; width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; font-size: .92rem; }
+.ficha caption { text-align: left; font-weight: 700; padding-bottom: .5rem; }
+.ficha th, .ficha td { padding: .62rem .35rem; border-bottom: 1px solid var(--division); }
+.ficha th:first-child { width: 19%; }
+.ficha thead th:nth-child(3), .ficha thead th:last-child { width: 15%; }
+.ficha td:last-child, .ficha th:last-child { text-align: right; }
+.ficha tfoot, .ficha thead { background: var(--acento-suave); color: var(--acento-activo); font-weight: 700; }
+.archivos { gap: 1rem; }
+.archivos details { padding-block: .65rem; border-top: 1px solid var(--division); }
+.archivos summary { padding: .6rem 0; }
+.requisitos { padding-left: 1.1rem; margin: .35rem 0; color: var(--detalle); font-size: .92rem; }
+@media (max-width: 65rem) {
+  .gestion { grid-template-columns: 1fr; }
+  .lista-tipos { grid-template-columns: repeat(auto-fit,minmax(12rem,1fr)); }
+  .menu-portal { gap: .2rem; }
+  .menu-portal button { font-size: .82rem; }
+}
+@media (max-width: 53rem) {
+  .menu-portal { display: grid; grid-template-columns: repeat(3,1fr); margin-bottom: 1rem; }
+  .menu-portal button { width: 100%; padding: .42rem .15rem; justify-content: center; flex-direction: column; gap: .15rem; position: relative; }
+  .menu-portal .cantidad { position: absolute; right: .2rem; top: 0; }
+  .curso { grid-template-columns: 1fr 1fr auto; border-top: 1px solid var(--division); padding-top: .7rem; }
+  .curso label:nth-of-type(2) { grid-column: 2 / 4; }
+  .totales { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .totales button { padding: .5rem .1rem; }
+  .totales .estado { font-size: .75rem; padding: .15rem .2rem; gap: .15rem; }
+}
+@media (max-width: 38rem) {
+  .menu-portal button { font-size: .76rem; }
+  .encabezado-pagina:has(> button) { grid-template-columns: 1fr; gap: .65rem; }
+  .fila-portal { font-size: .9rem; grid-template-columns: 1fr auto; gap: .5rem; justify-items: start; }
+  .fila-portal svg { grid-column: 2; grid-row: 1/3; }
+  .campos-perfil { grid-template-columns: 1fr; }
+  .ficha table { font-size: .78rem; }
+  .ficha th, .ficha td { padding: .6rem .15rem; }
+  .ficha th:first-child { width: 23%; }
+  .ficha thead th:last-child { width: 18%; }
+  .totales { grid-template-columns: repeat(2,1fr); }
+}

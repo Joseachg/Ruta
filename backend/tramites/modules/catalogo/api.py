@@ -8,5 +8,5 @@ from .models import Tramite
 def catalogo(request):
     tramites = Tramite.objects.filter(activo=True).order_by("nombre")
     return Response(list(tramites.values(
-        "clave", "nombre", "indicaciones", "requisitos", "frases_orientacion", "demostracion",
+        "clave", "nombre", "indicaciones", "requisitos", "frases_orientacion", "demostracion", "tarifa", "plazo", "codigo_pago",
     )))

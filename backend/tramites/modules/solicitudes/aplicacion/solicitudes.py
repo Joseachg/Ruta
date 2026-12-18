@@ -28,6 +28,8 @@ class PDFAdjunto:
     nombre: str
     contenido: BinaryIO
     sha256: str
+    recibo: str = ""
+    pago: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -37,6 +39,7 @@ class Envio:
     tramite: str
     motivo: str
     adjunto: PDFAdjunto | None = None
+    creditos: int | None = None
 
 
 class RepositorioSolicitudes(Protocol[ResultadoEnvio]):
@@ -45,7 +48,7 @@ class RepositorioSolicitudes(Protocol[ResultadoEnvio]):
         self, codigo: UUID, destino: Estado, actor_id: int, observacion: str = ""
     ) -> None: ...
     def guardar_subsanacion(
-        self, codigo: UUID, titular_id: int, intento: UUID, adjunto: PDFAdjunto
+        self, codigo: UUID, titular_id: int, intento: UUID, adjunto: PDFAdjunto | None
     ) -> ResultadoEnvio: ...
 
 
@@ -77,6 +80,6 @@ def subsanar(
     codigo: UUID,
     titular_id: int,
     intento: UUID,
-    adjunto: PDFAdjunto,
+    adjunto: PDFAdjunto | None,
 ) -> ResultadoEnvio:
     return repo.guardar_subsanacion(codigo, titular_id, intento, adjunto)

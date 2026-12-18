@@ -2,11 +2,13 @@
 
 **Red Unificada de Trámites Asistidos**
 
-**Versión** 0.3 · 26 de noviembre de 2026
+**Objetivo del producto.** Completar la plataforma de gestión asistida prevista para la hackatón. Constancia de estudios es el primer flujo integrado. Los demás trámites, la orientación y la revisión documental se completarán progresivamente con fuentes verificadas.
+
+**Versión** 0.4 · 2 de diciembre de 2026
 
 **Carpeta del proyecto** `D:\arquitectura del software\hackaton`
 
-**Estado** React cubre orientación, envío con PDF privado, seguimiento y corrección. Django Admin permite revisar y resolver. Asistencia clasifica tres trámites de prueba y ofrece orientación oficial para la constancia de estudios. Se completó la primera evaluación de clasificación con Groq y reglas. La publicación de la demo, el análisis automático de PDF y el despliegue académico quedan pendientes.
+**Estado.** La demo local habilita Constancia de estudios con orientación oficial, PDF privado, seguimiento y corrección. Estudiantes y revisores entran desde la misma web. Ambos pueden pedir una revisión documental con Groq y consultar sus hallazgos por versión. El revisor registra la decisión. La evaluación histórica de clasificación usó tres trámites de prueba. Matrícula y Convalidación siguen inactivas mientras se define qué modalidades se incluirán. La publicación de la demo y el despliegue académico quedan pendientes.
 
 RUTA será una plataforma web para orientar, registrar y dar seguimiento a trámites universitarios. El objetivo es que un estudiante pueda identificar el trámite, consultar sus requisitos, adjuntar documentos y saber qué pasó con su solicitud. El revisor podrá examinarla, solicitar una corrección y resolverla. La IA facilitará la orientación y el análisis documental. Las reglas del trámite y la decisión humana seguirán controlando el expediente.
 
@@ -17,31 +19,31 @@ El enfoque inicial es la UNAMBA. El prototipo registrará solicitudes dentro de 
 | Capacidad | Comportamiento esperado |
 | --- | --- |
 | Identidad y permisos | El estudiante consulta sus propios expedientes. El revisor actúa sobre los expedientes que tiene autorización para revisar. |
-| Catálogo | Tres trámites con requisitos, fuentes verificables y fecha o versión de cada fuente. Constancia de estudios, matrícula y convalidación son candidatos. |
+| Catálogo | Constancia de estudios habilitada para la demo. Matrícula y Convalidación son candidatos para ampliar el alcance después de verificar sus fuentes. |
 | Orientación | Selección manual del trámite y asistencia opcional para interpretar una descripción o encontrar requisitos con sus fuentes. |
 | Solicitud y documentos | Guardar un borrador, adjuntar PDF, validar los requisitos obligatorios y enviar con confirmación explícita. |
-| Revisión | Consultar expedientes, registrar observaciones, recibir subsanaciones y resolver desde Django Admin. |
+| Revisión | Buscar expedientes, descargar versiones del PDF, consultar o solicitar análisis de IA, registrar observaciones y aprobar desde RUTA. |
 | Seguimiento | Mostrar un código, el estado y el historial. El acceso requiere autorización sobre el expediente. |
 
 **Flujo principal.** El estudiante elige el trámite, consulta sus requisitos, completa los datos y adjunta documentos. Trámites valida los requisitos y el permiso, registra el envío y genera un código. El revisor examina el expediente y puede observarlo o resolverlo. El estudiante consulta el historial y subsana cuando corresponda.
 
 **Estados iniciales propuestos.** Borrador → enviada → en revisión → aprobada o rechazada. Si hay observaciones, el expediente pasa por observada → subsanada → en revisión. El equipo validará las transiciones y el vocabulario con los trámites seleccionados. Cada transición registrará el actor, la fecha y el motivo cuando corresponda.
 
-**Fuera del MVP.** Integración oficial con sistemas universitarios, pagos, emisión de constancias oficiales, aprobación automática, OCR generalizado, detección de fraude, aplicación móvil y notificaciones externas. El panel propio para revisores en React queda como ampliación.
+**Fuera del MVP.** Integración oficial con sistemas universitarios, pagos, emisión de constancias oficiales, aprobación automática, OCR generalizado, detección de fraude, aplicación móvil y notificaciones externas.
 
 ## 2. Arquitectura y aislamiento de fallos
 
-La dirección elegida es **separar Trámites de Asistencia en dos componentes con despliegues independientes**, dentro del mismo repositorio. Trámites será una aplicación Django organizada en módulos de negocio. Asistencia se ejecutará con recursos propios. La comunicación y el despliegue concretos de Asistencia todavía deben validarse.
+La dirección elegida es **separar Trámites de Asistencia en dos componentes con despliegues independientes**, dentro del mismo repositorio. Trámites será una aplicación Django organizada en módulos de negocio. Asistencia se ejecutará con recursos propios. La comunicación HTTP con Asistencia está implementada en Docker Compose. La validación del despliegue público sigue pendiente.
 
 | Componente | Responsabilidad y límites |
 | --- | --- |
 | **Trámites** | Django + Django REST Framework. Gestiona identidad, catálogo, adjuntos, solicitudes, revisión e historial. Es propietario del expediente y de las reglas de envío. |
 | **Asistencia** | Procesa clasificación, orientación basada en fuentes y análisis de PDF como tareas opcionales. Produce sugerencias y resultados consultables. Recibe únicamente los datos y el acceso a documentos que necesita. |
-| **Frontend** | React + TypeScript + Vite para estudiantes. Ofrece el flujo manual y muestra sugerencias cuando están disponibles. Django Admin será la primera interfaz del revisor. |
+| **Frontend** | React + TypeScript + Vite con acceso común y vistas por rol. El estudiante envía solicitudes y sigue su avance. El revisor usa la bandeja y resuelve expedientes. |
 
 **DDD en Solicitudes.** El agregado `Solicitud` representa el expediente y protege sus transiciones. El caso de uso comprueba permisos, aplica la transición y guarda el cambio y su historial en una transacción. Catálogo puede empezar con consultas sencillas usando el ORM de Django.
 
-**Arquitectura hexagonal.** La API y Django Admin son dos entradas a los mismos casos de uso. El dominio de Solicitudes estará en Python y los adaptadores lo conectarán con Django ORM y el almacenamiento. En Asistencia, el proveedor de IA y la recuperación de conocimiento tendrán interfaces explícitas. Un panel de revisión futuro podrá usar la misma API y las mismas reglas.
+**Arquitectura hexagonal.** La API y Django Admin son dos entradas a los mismos casos de uso. El dominio de Solicitudes estará en Python y los adaptadores lo conectarán con Django ORM y el almacenamiento. En Asistencia, el proveedor de IA y la recuperación de conocimiento tendrán interfaces explícitas. El panel de revisión usa la API con las mismas reglas que las acciones de Django Admin.
 
 **Aislamiento en ejecución.** Clasificar un trámite o analizar un documento son operaciones que el usuario puede solicitar aparte. Registrar y revisar una solicitud funciona con el catálogo y las reglas de Trámites aunque Asistencia, su cola o su proveedor estén apagados. Una sugerencia pendiente se puede consultar después. Asistencia devuelve un resultado mediante un contrato definido y el acceso de escritura al expediente queda en Trámites.
 
@@ -52,34 +54,11 @@ La dirección elegida es **separar Trámites de Asistencia en dos componentes co
 | Almacenamiento de adjuntos | Cargar o leer esos archivos queda temporalmente indisponible. Los requisitos de adjuntos se siguen aplicando. |
 | Django | Las operaciones de Trámites dependen de recuperar su servicio. |
 
-**Prueba de aceptación.** Detener Asistencia y su cola. Desde la web, elegir un trámite manualmente, cargar un PDF habilitado, enviar la solicitud y consultar su historial. Repetir la revisión desde Django Admin. Probar también que un estudiante no pueda abrir expedientes ajenos y que el reintento de un envío no cree duplicados.
+**Prueba de aceptación.** Detener Asistencia. Desde la web, elegir un trámite manualmente, cargar un PDF habilitado, enviar la solicitud y consultar su historial. Repetir la revisión desde el panel de RUTA. Probar también que un estudiante no pueda abrir expedientes ajenos y que el reintento de un envío no cree duplicados.
 
-### 2.1 C4 nivel 1 · Contexto
+### 2.1 Diagramas C4
 
-```mermaid
-flowchart LR
-    E[Estudiante] --> R[RUTA]
-    V[Revisor autorizado] --> R
-    F[Fuentes públicas verificadas] --> R
-    R --> P[Proveedor externo de IA]
-```
-
-### 2.2 C4 nivel 2 · Contenedores previstos
-
-```mermaid
-flowchart LR
-    E[Estudiante] --> WEB["React en Cloudflare Pages"]
-    V[Revisor] --> API["Trámites en Render: Django, DRF y Admin"]
-    WEB --> API
-    API --> DB["PostgreSQL en Supabase"]
-    API --> FILES["Almacenamiento privado de PDF"]
-    API -.->|Solicitar asistencia y consultar resultado| JOBS["Canal opcional de tareas y resultados"]
-    IA["Asistencia: despliegue independiente por definir"] --> JOBS
-    IA --> FILES
-    IA --> LLM["Proveedor de IA: GroqCloud candidato"]
-```
-
-El canal de tareas es un elemento lógico. Su implementación y el despliegue de Asistencia siguen abiertos. Para la entrega del curso, el diagrama de despliegue identificará el código propio que corre en AWS y cómo se observa en CloudWatch.
+Los [diagramas C4 de RUTA](c4/README.md) documentan el contexto, los contenedores, los componentes de Trámites y el despliegue local en Docker Compose. Una vista adicional describe la topología prevista para la demo pública.
 
 ## 3. Repositorio y stack
 
@@ -87,8 +66,6 @@ El canal de tareas es un elemento lógico. Su implementación y el despliegue de
 
 ```text
 hackaton/
-├── README.md
-├── RUTA_PLAN_PROYECTO.md
 ├── .env.example
 ├── .gitignore
 ├── compose.yaml
@@ -104,6 +81,10 @@ hackaton/
 │   │       └── documentos/
 │   └── asistencia/
 ├── docs/
+│   ├── README.md
+│   ├── RUTA_PLAN_PROYECTO.md
+│   ├── DOCUMENTO_TECNICO.md
+│   ├── infra/
 │   ├── adr/
 │   ├── c4/
 │   ├── evaluacion_ia/
@@ -116,7 +97,7 @@ En `solicitudes/`, `dominio/` representa estados y reglas. `aplicacion/` agrupa 
 
 | Área | Elección o candidato |
 | --- | --- |
-| Web y revisión | React + TypeScript + Vite para estudiantes. Django Admin para revisión interna. |
+| Web y revisión | React + TypeScript + Vite con paneles de estudiante y revisor. Django Admin para gestión técnica. |
 | API y datos | Django + DRF, ORM y migraciones de Django. PostgreSQL local administrado con pgAdmin durante el desarrollo. |
 | Identidad | Usuarios, grupos y permisos de Django. Falta elegir cómo se autentica React en el despliegue y comprobar la autorización por expediente. |
 | IA y documentos | Python. GroqCloud como candidato inicial mediante un adaptador. PyMuPDF como candidato para extracción de texto, sujeto a revisión de licencia y empaquetado. |
@@ -157,7 +138,7 @@ Las reglas de autorización y los requisitos obligatorios se aplicarán en Trám
 
 ### 5.1 Veinte casos del modelo y del flujo asistido
 
-La [primera evaluación ejecutada](docs/evaluacion_ia/RESULTADOS_CLASIFICACION.md) cubrió 20 consultas ficticias de clasificación. Groq acertó 20 y las reglas locales 12. La matriz siguiente incluye además casos de orientación con fuentes y revisión documental que se ejecutarán cuando esas funciones estén disponibles.
+La [primera evaluación ejecutada](evaluacion_ia/RESULTADOS_CLASIFICACION.md) cubrió 20 consultas ficticias de clasificación. Groq acertó 20 y las reglas locales 12. La matriz siguiente incluye además casos de orientación con fuentes y revisión documental que se ejecutarán cuando esas funciones estén disponibles.
 
 A, B y C representan los tres trámites que seleccione el equipo. Los casos son un diseño de evaluación. Sus entradas concretas, fuentes y resultados se registrarán al ejecutarlos.
 
@@ -204,25 +185,11 @@ La propuesta para un equipo de tres es repartir frontend y experiencia, dominio 
 
 ## 7. ADR-0001 · Organización y aislamiento del backend
 
-**Estado** Dirección elegida para el MVP. El contrato de Asistencia y la topología final están pendientes de validación.
-
-**Contexto.** El flujo administrativo requiere persistencia e historial. La IA y el análisis de PDF tienen dependencias y consumo distintos. La demo debe seguir admitiendo trámites cuando falle la asistencia.
-
-**Decisión.** Usar Trámites con Django y DRF y desplegar Asistencia por separado. Aplicar DDD y arquitectura hexagonal al núcleo de Solicitudes. Mantener la colaboración mediante tareas opcionales y resultados consultables.
-
-| Alternativa evaluada | Implicación |
-| --- | --- |
-| Un solo proceso para Trámites y Asistencia | Un despliegue y coordinación simple. Comparte recursos y amplía el impacto de un fallo de análisis. |
-| Dos componentes con despliegues independientes | Permite detener, actualizar y dimensionar Asistencia por separado. Añade un contrato y una segunda operación de despliegue. |
-| Separar también identidad, catálogo y seguimiento | Permite escalar cada pieza. Introduce coordinación de datos y operación distribuida que el MVP aún no necesita. |
-
-**Validación.** Demostrar envío y seguimiento con Asistencia detenida y repetir el flujo con el servicio activo. Verificar que los resultados de IA no cambien estados por su cuenta. Si se necesita escalar o aislar otra capacidad, decidirlo con mediciones y requisitos concretos.
-
-**ADR siguientes.** ADR-0002 para persistencia, autenticación y adjuntos. ADR-0003 para tareas, proveedor de IA y recuperación de fuentes. ADR-0004 para el despliegue, AWS y costos.
+El [ADR-0001](adr/ADR-0001.md) registra la decisión de mantener Trámites como monolito modular, aplicar DDD y arquitectura hexagonal a Solicitudes y ejecutar Asistencia como servicio independiente. La decisión está aceptada para el MVP e implementada en Docker Compose.
 
 ## 8. Cronograma y próximos pasos
 
-Devpost publica el cierre para el **7 de diciembre de 2026 a las 5:00 p. m. EST**, la misma hora en Bogotá y Perú en esa fecha. El cronograma siguiente es propuesto y depende del equipo y de la rúbrica. [Calendario oficial](https://slayy-hacks.devpost.com/details/dates)
+Al 13 de diciembre de 2026, el [calendario de Devpost](https://slayy-hacks.devpost.com/details/dates) muestra el 25 de diciembre a las 17:00 EST y las [reglas](https://slayy-hacks.devpost.com/rules) mantienen el 7 de diciembre. La fecha requiere confirmación de la organización. El cronograma siguiente conserva la propuesta original.
 
 | Fecha propuesta | Entregable |
 | --- | --- |
@@ -233,4 +200,4 @@ Devpost publica el cierre para el **7 de diciembre de 2026 a las 5:00 p. m. EST*
 | 6 dic. | Preparar cuentas de prueba, video, capturas y documentación. Verificar la experiencia desde fuera de la red del equipo. |
 | 7 dic. | Revisar y enviar por Devpost antes del cierre. |
 
-**Siguiente paso.** Vincular el repositorio y las cuentas de los proveedores para publicar la demo. Están preparados el proxy de mismo origen y la configuración para Supabase Storage privado. Después de publicar, ejecutar el flujo desde otra red. La [guía de publicación](infra/DEMO_PUBLICA.md) registra los pasos.
+**Siguiente paso.** Completar una prueba local con una persona que no conozca RUTA y corregir los problemas observados. La publicación queda a la espera de la confirmación del usuario. Están preparados el proxy de mismo origen y la configuración para Supabase Storage privado. La [guía de publicación](infra/DEMO_PUBLICA.md) registra los pasos posteriores.

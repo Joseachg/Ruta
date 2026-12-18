@@ -28,7 +28,10 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      RUTA_PUBLIC_URL: ${RUTA_PUBLIC_URL:-http://localhost:${RUTA_WEB_PORT:-15173}}
       RUTA_ADJUNTOS_DIR: /datos/adjuntos
+      RUTA_ASISTENCIA_URL: http://asistencia:8001
+      RUTA_ANALISIS_SECRET: ${RUTA_ANALISIS_SECRET:-}
     volumes:
       - adjuntos_privados:/datos/adjuntos
     depends_on:
@@ -43,6 +46,7 @@ services:
       RUTA_ASISTENCIA_PROVEEDOR: ${RUTA_ASISTENCIA_PROVEEDOR:-reglas}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GROQ_MODELO: ${GROQ_MODELO:-openai/gpt-oss-20b}
+      RUTA_ANALISIS_SECRET: ${RUTA_ANALISIS_SECRET:-}
     ports:
       - "127.0.0.1:8001:8001"
 

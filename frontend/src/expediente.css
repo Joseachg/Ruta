@@ -1,0 +1,52 @@
+.resolucion { padding: .85rem 0; border-bottom: 1px solid var(--division); }
+.resolucion + dl { margin-top: 0; border-top: 0; padding-top: .25rem; }
+button.iniciar { background: #245687; }
+button.iniciar:hover:not(:disabled) { background: #163b62; }
+button.aprobar { background: #086243; }
+button.observar { color: #824006; background: #fff4db; border-color: #bf863b; }
+button.observar:hover:not(:disabled) { color: #632c00; background: #ffe5ae; }
+.estado { display: inline-flex; align-items: center; gap: .38rem; }
+.estado::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: currentColor; }
+.revision-ia, .formulario section.respuesta { background: #eef3fb; border-left: 3px solid #325989; }
+.revision-ia h4 svg, .formulario section.respuesta h3 svg { color: #325989; }
+.avisos-campos-pdf .observacion { color: #842d22; background: #fff1eb; border-color: #b63623; }
+.avisos-campos-pdf li + li { margin-top: .32rem; }
+.entrega { display: grid; min-width: 0; gap: .65rem; padding: 1rem; background: #e2f3e8; border-left: 3px solid #086243; }
+.entrega h3 { color: #124c36; }
+.entrega .adjunto { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.entrega > a { font-size: .92rem; min-height: 2.75rem; justify-self: start; }
+.verificacion { display: grid; gap: 1rem; max-width: 36rem; padding-top: 10vh; }
+.verificacion h2 { border-top: 1px solid var(--division); padding-top: 1.5rem; }
+.verificacion > * { min-width: 0; }
+body:has(.decision[open]) { overflow: hidden; }
+.decision {
+  width: min(31rem, 94vw); max-width: none; max-height: 92dvh; padding: 0; border: 0;
+  border-radius: .65rem; color: var(--tinta); overscroll-behavior: contain;
+}
+.decision::backdrop { background: rgb(11 40 35 / 58%); }
+.decision form { display: grid; padding: clamp(1rem, 3vw, 1.65rem); gap: .9rem; }
+.decision form > * { min-width: 0; overflow-wrap: anywhere; }
+.decision .encabezado-expediente { flex-wrap: nowrap; align-items: center; }
+.decision h2 { overflow-wrap: normal; font: 600 1.6rem/1.1 var(--serif); }
+.decision .encabezado-expediente button { padding: .7rem; border: 0; }
+.resumen-decision { padding: .8rem 0; border-block: 1px solid var(--division); }
+.decision .acciones { justify-content: flex-end; margin-top: .4rem; }
+@media (max-width: 34rem) {
+  .decision .acciones, .resolucion > .acciones { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .decision .acciones button, .resolucion > button, .resolucion > .acciones > button { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .decision[open] { animation: aparecer .15s ease-out; }
+}
+
+.tarifa, .temas { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; font-size: .9rem; }
+.tarifa { padding: .85rem; background: var(--acento-suave); color: var(--acento-activo); border-radius: var(--radio); }
+.temas { border-top: 1px solid var(--borde); padding-top: .9rem; gap: .15rem .85rem; }
+.temas strong { width: 100%; }
+details.requisitos { padding: .3rem 0; color: var(--tinta); }
+.requisitos ul { margin: .5rem 0; padding-left: 1.2rem; }
+.lectura { display: grid; min-width: 0; gap: .55rem; font-size: .92rem; padding: 1rem; background: #e6f3ea; color: #164c37; border-left: 3px solid #277352; }
+.lectura.alerta-pago { background: #fff3db; color: #77410a; border-color: #bc7416; }
+.lectura h4 svg { color: inherit; }
+.dato-pago { display: flex; gap: .7rem; flex-wrap: wrap; align-items: baseline; padding-top: .38rem; overflow-wrap: anywhere; }
+.dato-pago small { margin-left: auto; }

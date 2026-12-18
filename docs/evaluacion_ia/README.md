@@ -14,4 +14,4 @@ py -3.13 docs/evaluacion_ia/evaluar_clasificacion.py --modelo openai/gpt-oss-20b
 
 Usa en `--modelo` el modelo configurado en Asistencia. El programa hace 20 llamadas reales, separadas por cinco segundos, y ejecuta las reglas en un servidor local temporal. `--salida` permite conservar el informe anterior. Las consultas del conjunto son ficticias y el programa se conecta al endpoint local, por lo que no necesita leer la clave.
 
-La orientación con fuentes y el análisis de PDF siguen el [plan de RUTA](../../RUTA_PLAN_PROYECTO.md) y tendrán sus propios casos cuando estén disponibles.
+La orientación con fuentes y el análisis de PDF siguen el [plan de RUTA](../RUTA_PLAN_PROYECTO.md) y tendrán sus propios casos cuando estén disponibles.

@@ -6,11 +6,15 @@ from django.core.files.storage import storages
 from django.db import transaction
 
 from modules.catalogo.models import Tramite
+from modules.identidad.perfiles import MATRICULA, ficha_de
+from modules.documentos.plantilla import CONSTANCIA
+from modules.documentos.analisis import verificar_analisis
 
 from ..aplicacion.solicitudes import (
     AlmacenamientoNoDisponible, Envio, EnvioRepetido, PDFAdjunto,
     SolicitudNoEncontrada, TramiteNoDisponible,
 )
+from .emision import emitir
 from ..dominio.solicitud import Estado, verificar_transicion
 from ..models import AdjuntoSolicitud, EventoSolicitud, Solicitud
 
@@ -33,6 +37,7 @@ def operacion_con_archivos():
 
 
 def guardar_adjunto(evento: EventoSolicitud, pdf: PDFAdjunto, guardados: list[str]) -> None:
+    analisis = verificar_analisis(pdf.recibo, pdf.sha256, evento.solicitud.tramite.clave)
     clave = f"{uuid4().hex}.pdf"
     guardados.append(clave)
     try:
@@ -40,7 +45,9 @@ def guardar_adjunto(evento: EventoSolicitud, pdf: PDFAdjunto, guardados: list[st
     except OSError as error:
         raise AlmacenamientoNoDisponible from error
     guardados[-1] = clave
-    AdjuntoSolicitud.objects.create(evento=evento, nombre=pdf.nombre, archivo=clave, sha256=pdf.sha256)
+    AdjuntoSolicitud.objects.create(
+        evento=evento, nombre=pdf.nombre, archivo=clave, sha256=pdf.sha256, analisis=analisis, pago=pdf.pago,
+    )
 
 
 def misma_version(evento: EventoSolicitud, pdf: PDFAdjunto | None) -> bool:
@@ -64,6 +71,15 @@ def cambiar_estado(
     )
 
 
+def ficha_para(solicitud):
+    if solicitud.tramite.clave != MATRICULA:
+        return None
+    ficha = ficha_de(solicitud.titular)
+    if not ficha or not ficha["cursos"]:
+        raise TramiteNoDisponible("Solicita a la oficina académica que registre tu matrícula.")
+    return ficha
+
+
 class SolicitudesDjango:
     def guardar_envio(self, envio: Envio) -> tuple[Solicitud, bool]:
         with operacion_con_archivos() as guardados:
@@ -76,11 +92,11 @@ class SolicitudesDjango:
                 anterior, creada = Solicitud.objects.get_or_create(
                     titular_id=envio.autor_id,
                     intento=envio.intento,
-                    defaults={"tramite": tramite, "motivo": envio.motivo},
+                    defaults={"tramite": tramite, "motivo": envio.motivo, "creditos": envio.creditos},
                 )
                 if creada:
                     evento = EventoSolicitud.objects.create(
-                        solicitud=anterior, actor_id=envio.autor_id, estado=Estado.ENVIADA.value
+                        solicitud=anterior, actor_id=envio.autor_id, estado=Estado.ENVIADA.value, ficha=ficha_para(anterior)
                     )
                     if envio.adjunto:
                         guardar_adjunto(evento, envio.adjunto, guardados)
@@ -90,6 +106,7 @@ class SolicitudesDjango:
             if (
                 anterior.tramite.clave != envio.tramite
                 or anterior.motivo != envio.motivo
+                or anterior.creditos != envio.creditos
                 or not misma_version(inicial, envio.adjunto)
             ):
                 raise EnvioRepetido("El identificador ya corresponde a otra solicitud.")
@@ -101,9 +118,11 @@ class SolicitudesDjango:
     ) -> None:
         solicitud = Solicitud.objects.select_for_update().get(pk=codigo)
         cambiar_estado(solicitud, destino, actor_id, observacion)
+        if destino == Estado.APROBADA and solicitud.tramite.clave in (CONSTANCIA, MATRICULA):
+            emitir(solicitud)
 
     def guardar_subsanacion(
-        self, codigo: UUID, titular_id: int, intento: UUID, adjunto: PDFAdjunto
+        self, codigo: UUID, titular_id: int, intento: UUID, adjunto: PDFAdjunto | None
     ) -> Solicitud:
         with operacion_con_archivos() as guardados:
             try:
@@ -118,5 +137,9 @@ class SolicitudesDjango:
                 return solicitud
 
             evento = cambiar_estado(solicitud, Estado.SUBSANADA, titular_id, intento=intento)
-            guardar_adjunto(evento, adjunto, guardados)
+            if solicitud.tramite.clave == MATRICULA:
+                evento.ficha = ficha_para(solicitud)
+                evento.save(update_fields=["ficha"])
+            if adjunto:
+                guardar_adjunto(evento, adjunto, guardados)
             return solicitud

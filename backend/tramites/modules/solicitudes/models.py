@@ -19,6 +19,7 @@ class Solicitud(models.Model):
     intento = models.UUIDField(editable=False)
     titular = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     tramite = models.ForeignKey("catalogo.Tramite", on_delete=models.PROTECT)
+    creditos = models.PositiveSmallIntegerField(null=True)
     motivo = models.CharField(max_length=500)
     estado = models.CharField(max_length=16, choices=ESTADOS, default=Estado.ENVIADA.value)
     creada_en = models.DateTimeField(auto_now_add=True)
@@ -36,6 +37,8 @@ class Solicitud(models.Model):
 
 class EventoSolicitud(models.Model):
     solicitud = models.ForeignKey(Solicitud, related_name="historial", on_delete=models.PROTECT)
+    ficha = models.JSONField(null=True, editable=False)
+    leido_por = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name="+", blank=True)
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     estado = models.CharField(max_length=16, choices=ESTADOS)
     observacion = models.CharField(max_length=500, blank=True, default="")
@@ -57,3 +60,13 @@ class AdjuntoSolicitud(models.Model):
     nombre = models.CharField(max_length=255)
     archivo = models.CharField(max_length=255)
     sha256 = models.CharField(max_length=64)
+    pago = models.JSONField(null=True, editable=False)
+    analisis = models.JSONField(null=True, blank=True, editable=False)
+
+
+class ConstanciaEmitida(models.Model):
+    solicitud = models.OneToOneField(Solicitud, on_delete=models.PROTECT, related_name="constancia")
+    token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    emitida_en = models.DateTimeField(auto_now_add=True)
+    pdf = models.BinaryField(editable=False)
+    sha256 = models.CharField(max_length=64, editable=False)

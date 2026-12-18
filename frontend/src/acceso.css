@@ -1,0 +1,55 @@
+.publica { position: absolute; z-index: 1; inset: 0 0 auto; background: transparent; border: 0; }
+.publica .barra { width: 85%; min-height: clamp(5rem, 13vh, 8rem); }
+main:has(.inicio) { width: 100%; padding: 0; background: white; }
+.publica + main:not(:has(.inicio)) { padding-top: 9rem; }
+.inicio {
+  display: grid; grid-template-columns: 52% 48%; align-items: center;
+  min-height: 100svh;
+}
+.portada {
+  background: #e2f1e8 url('/campus.svg') bottom center / 100% auto no-repeat;
+  align-self: stretch; padding: max(7rem, 18svh) 6% 31vw 14.42%;
+}
+.lema h1 { font-size: clamp(3rem, 5.85vw, 7.5rem); line-height: .98; font-weight: 550; }
+.lema em { font-weight: 470; color: var(--acento); }
+.lema p { margin-top: 1.45rem; font-size: clamp(1rem, 1.32vw, 1.35rem); max-width: 35ch; }
+.acceso { width: min(75%, 25rem); margin: 3rem auto; gap: .55rem; }
+.acceso h2 { font: 550 clamp(2rem, 3.2vw, 2.8rem)/1.15 var(--serif); letter-spacing: -.045em; }
+.acceso .subtitulo { margin-bottom: 0; }
+.acceso > label { margin-top: .85rem; }
+.acceso > button { width: 100%; min-height: 3.25rem; margin-top: 1.15rem; justify-content: center; gap: .8rem; }
+.acceso input:not([type="radio"]) { min-height: 3.1rem; }
+.clave { position: relative; }
+.clave #clave { padding-right: 3rem; }
+.clave button { position: absolute; inset: 2px 2px 2px auto; color: var(--detalle); background: white; display: grid; place-items: center; }
+.clave button:hover:not(:disabled) { background: var(--acento-suave); }
+.clave svg { width: 1.2rem; }
+.roles {
+  display: flex; gap: .25rem; border: 0; padding: .25rem; margin: .95rem 0 .15rem;
+  background: #eff3ef; border-radius: .55rem; min-width: 0;
+}
+.roles label {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  gap: .5rem; flex: 1; min-height: 2.85rem; color: var(--detalle);
+  border: 1px solid transparent; border-radius: var(--radio); cursor: pointer;
+}
+.roles input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.roles label:hover { background: #e1ebe4; }
+.roles label:has(:checked) { border-color: var(--acento); background: white; color: var(--acento); }
+.roles label:has(:focus-visible) { outline: 3px solid var(--foco); outline-offset: 1px; }
+@media (max-width: 48rem) {
+  .inicio { grid-template-columns: 1fr; align-content: start; }
+  .publica .barra { width: 88%; min-height: 4.5rem; }
+  .portada { position: relative; padding: 5rem 6% 2rem; background-image: none; }
+  .portada::after {
+    content: ''; position: absolute; inset: auto 0 0 auto; width: 44%; aspect-ratio: 800 / 510;
+    background: url('/campus.svg') center bottom / cover; border-top-left-radius: 100%;
+  }
+  .lema h1 { font-size: 8vw; }
+  .lema p { display: none; }
+  .acceso { width: min(88%, 26rem); margin-block: 2rem; }
+}
+@media (max-width: 30rem) {
+  .portada { padding-bottom: 1.6rem; }
+  .roles label { font-size: .85rem; }
+}

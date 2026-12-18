@@ -93,3 +93,14 @@ class OrientacionConFuentesTests(unittest.TestCase):
     def test_rechaza_campos_invalidos(self):
         self.assertEqual(orientar("  ")[0], 400)
         self.assertEqual(orientar("¿Cuáles son los requisitos?", "otra / clave")[0], 400)
+
+    def test_cobertura_con_fuentes(self):
+        for clave, monto in [(CLAVE, "10,00"), ("constancia-matricula", "6,00"), ("convalidacion-de-cursos-demo", "2,00")]:
+            for pregunta in ["¿Cuánto cuesta?", "¿Qué necesito?", "¿Cuánto demora?"]:
+                codigo, resultado = orientar(pregunta, clave)
+                self.assertEqual(codigo, 200)
+                self.assertEqual(resultado["resultado"], "orientacion")
+                self.assertTrue(resultado["fuentes"])
+                if pregunta == "¿Cuánto cuesta?":
+                    self.assertIn(monto, resultado["respuesta"])
+        self.assertEqual(orientar("Código de pago", "convalidacion-de-cursos-demo")[1]["resultado"], "sin_evidencia")

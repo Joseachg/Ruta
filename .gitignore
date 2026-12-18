@@ -24,3 +24,11 @@ coverage/
 # Archivos locales
 .DS_Store
 Thumbs.db
+
+# Accesos, expedientes privados y herramientas de prueba locales
+/.demo-local/
+
+# Material de exposición y copias locales
+/docs/RUTA_EXPOSICION*
+/docs/RUTA_LECTURA*
+/docs/GUION_EXPOSICION*

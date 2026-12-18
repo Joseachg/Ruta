@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 510">
+  <defs>
+    <g id="tree">
+      <path fill="#10483f" d="M-2 0v-29h4V0z"/>
+      <path fill="#1c6252" d="M0-8C-32-8-6-131 0-131S31-8 0-8"/>
+      <path fill="#10483f" d="M0-8v-123C6-131 31-8 0-8"/>
+    </g>
+    <pattern id="windows" width="24" height="32" patternUnits="userSpaceOnUse">
+      <path fill="#245655" d="M5 4h12v22H5z"/><path fill="#56837b" d="M5 4h8v17H5z"/>
+    </pattern>
+    <g id="wing">
+      <path fill="#ffefca" d="M0 0h117v87H0z"/>
+      <path fill="#c65d38" d="M-7 0 9-17h107V0z"/>
+      <path fill="url(#windows)" d="M0 0h117v64H0z"/>
+      <path fill="#dfae76" d="M0 0h117v5H0zm0 30h117v3H0z"/>
+    </g>
+    <g id="pillar"><path fill="#fff5dc" d="M0 0h14v7h-2v53h2v7H0v-7h2V7H0z"/></g>
+    <path id="bird" d="M0 0q10-2 17 6 3-9 14-12" fill="none" stroke="#174f49" stroke-width="2.6" stroke-linecap="round"/>
+  </defs>
+  <circle fill="#ffab61" cx="610" cy="108" r="78"/>
+  <path fill="#fffdf1" d="M395 103h170q-15-11-44-9-26-33-67 0-34-2-59 9M0 87h156Q130 71 96 74 62 39 23 69L0 71"/>
+  <use href="#bird" transform="translate(285 92)"/><use href="#bird" transform="translate(333 67) scale(.75)"/><use href="#bird" transform="translate(303 47) scale(.55)"/>
+  <path fill="#9cc9bb" d="M0 160 102 125 161 152 208 144 265 173 324 148 375 157 491 118 519 125 568 104 677 157 800 91V355H0"/>
+  <path fill="#6faea0" d="M0 77 85 124 129 132 184 174 225 180 284 216 407 192 496 161 517 163 568 104 541 158 611 139 669 165 800 116V380H0"/>
+  <path fill="#428e81" d="M0 124 65 159 120 172 155 203 203 218 264 250 350 232 448 213 555 182 593 185 690 122 730 115 800 62V375H0"/>
+  <path fill="#256b63" d="M800 98 725 160 664 182 566 241 472 254 320 323H800M0 177 71 200 169 247 326 299 0 364"/>
+  <path fill="#86ae72" d="M0 270q216 24 413 44 193-57 387-79v275H0"/>
+  <g transform="translate(405 218)">
+    <use href="#wing" x="-174" y="0"/><use href="#wing" transform="translate(174 0) scale(-1 1)"/>
+    <path fill="#e3ab72" d="M-26-13v-62h52v62"/>
+    <path fill="#ffedc9" d="M-26-13v-62h42v62"/>
+    <path fill="#a7462d" d="m-33-74 30-21 35 21z"/>
+    <path stroke="#20493f" stroke-width="2" d="M-3-95v-30"/><path fill="#dc6335" d="M-2-125h28l-6 7 6 7H-2z"/>
+    <circle cx="-4" cy="-54" r="12" fill="#fff7dd" stroke="#215752" stroke-width="3"/>
+    <path d="M-4-63v9l6 4" fill="none" stroke="#215752" stroke-width="2"/>
+    <path fill="#164444" d="M-70 0H70v81H-70z"/>
+    <path fill="#327166" d="M-15 80V42a15 15 0 0 1 30 0v38"/>
+    <path fill="#b75334" d="M-85 0 0-41 85 0z"/>
+    <path fill="#fff3d6" d="M-81 0 0-35 81 0v11H-81z"/>
+    <path fill="#dfa676" d="M-56-4 0-28 56-4z"/>
+    <use href="#pillar" x="-72" y="11"/><use href="#pillar" x="-47" y="11"/><use href="#pillar" x="-23" y="11"/>
+    <use href="#pillar" x="10" y="11"/><use href="#pillar" x="34" y="11"/><use href="#pillar" x="58" y="11"/>
+    <path fill="#ffedcb" d="M-80 76H80v6H-80zm-7 10H87v6H-87zm-7 10H94v6H-94z"/>
+  </g>
+  <path fill="#b6c979" d="M0 312Q309 300 800 337V510H0"/>
+  <path fill="#619966" d="M0 300Q115 298 361 335L0 411M800 288 400 368 800 400"/>
+  <path fill="#ffebbd" d="M381 320C174 366 578 350 395 403Q205 447 187 510h335c-32-50 98-94 31-128-44-23-243-28-119-62"/>
+  <use href="#tree" transform="translate(219 322) scale(.84)"/><use href="#tree" transform="translate(186 324) scale(1.25)"/>
+  <use href="#tree" transform="translate(261 323) scale(.62)"/><use href="#tree" transform="translate(580 326) scale(.77)"/><use href="#tree" transform="translate(609 324) scale(1.2)"/>
+  <path fill="#266952" d="M0 289q110 24 270 73L0 474M800 302 537 356 800 389"/>
+  <use href="#tree" transform="translate(107 391) scale(1.75)"/><use href="#tree" transform="translate(689 389) scale(1.65)"/>
+  <path fill="#0e493e" d="M0 337Q144 338 334 402L0 510M800 316Q656 348 561 425L800 510"/>
+  <use href="#tree" transform="translate(34 422) scale(2.6)"/><use href="#tree" transform="translate(765 420) scale(2.8)"/>
+  <path fill="#0a3632" d="M0 414Q131 377 278 454L184 510H0M800 382Q616 411 514 510H800"/>
+</svg>

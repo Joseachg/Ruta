@@ -6,6 +6,7 @@ from .clasificacion import (
     Clasificador, EntradaInvalida, ProveedorNoDisponible, interpretar_entrada, sugerir,
 )
 from .orientacion import interpretar_pregunta, orientar
+from .analisis import analizar_documento
 
 MAX_CUERPO = 48 * 1024
 logger = logging.getLogger(__name__)
@@ -28,7 +29,7 @@ class PeticionInvalida(ValueError):
         self.status = status
 
 
-def leer_json(environ):
+def leer_json(environ, limite=MAX_CUERPO):
     tipo = environ.get("CONTENT_TYPE", "").split(";", 1)[0].strip().lower()
     if tipo != "application/json":
         raise PeticionInvalida("415 Unsupported Media Type", "Envía application/json.")
@@ -37,7 +38,7 @@ def leer_json(environ):
         longitud = int(environ.get("CONTENT_LENGTH") or 0)
     except ValueError:
         longitud = 0
-    if longitud > MAX_CUERPO:
+    if longitud > limite:
         raise PeticionInvalida("413 Payload Too Large", "La petición supera el tamaño permitido.")
     if longitud <= 0:
         raise PeticionInvalida("400 Bad Request", "La petición necesita un cuerpo JSON.")
@@ -52,7 +53,7 @@ def crear_aplicacion(clasificador: Clasificador, token: str = ""):
     def application(environ, start_response):
         ruta = environ["PATH_INFO"]
         metodo = environ["REQUEST_METHOD"]
-        permitido = {"/salud": "GET", "/clasificar": "POST", "/orientar": "POST"}.get(ruta)
+        permitido = {"/salud": "GET", "/clasificar": "POST", "/orientar": "POST", "/analizar": "POST"}.get(ruta)
         if permitido is None:
             return responder(start_response, "404 Not Found", {"error": "Ruta no encontrada."})
         if metodo != permitido:
@@ -64,8 +65,10 @@ def crear_aplicacion(clasificador: Clasificador, token: str = ""):
         ):
             return responder(start_response, "403 Forbidden", {"error": "La consulta no está autorizada."})
         try:
-            datos = leer_json(environ)
-            if ruta == "/orientar":
+            datos = leer_json(environ, 7_100_000 if ruta == "/analizar" else MAX_CUERPO)
+            if ruta == "/analizar":
+                respuesta = analizar_documento(datos, clasificador)
+            elif ruta == "/orientar":
                 respuesta = orientar(*interpretar_pregunta(datos))
             else:
                 respuesta = sugerir(clasificador, *interpretar_entrada(datos))

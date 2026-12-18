@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, redirect
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
 from django.utils.html import format_html
+import json
 
 from modules.documentos.pdf import descargar_pdf
 
@@ -31,7 +32,7 @@ ACCIONES_DE_EXPEDIENTE = {
 
 class HistorialInline(admin.TabularInline):
     model = EventoSolicitud
-    readonly_fields = ("estado", "actor", "ocurrido_en", "observacion", "documento")
+    readonly_fields = ("estado", "actor", "ocurrido_en", "observacion", "documento", "analisis_ia")
     can_delete = False
     extra = 0
 
@@ -53,6 +54,16 @@ class HistorialInline(admin.TabularInline):
             return "—"
         url = reverse("admin:solicitudes_descargar_adjunto", args=[evento.solicitud_id, adjunto.pk])
         return format_html('<a href="{}">{}</a>', url, adjunto.nombre)
+
+    @admin.display(description="Análisis de IA de esta versión")
+    def analisis_ia(self, evento):
+        adjunto = getattr(evento, "adjunto", None)
+        if adjunto is None or adjunto.analisis is None:
+            return "Sin análisis. Disponible para revisión humana."
+        return format_html(
+            '<pre style="white-space:pre-wrap;max-width:36rem">{}</pre>',
+            json.dumps(adjunto.analisis, ensure_ascii=False, indent=2),
+        )
 
 
 @admin.register(Solicitud)

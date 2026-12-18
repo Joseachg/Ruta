@@ -118,6 +118,41 @@ class PrimerTramiteTests(TestCase):
         self.assertEqual(portal.get(reverse("solicitudes")).status_code, 403)
         self.assertEqual(portal.get(reverse("catalogo")).status_code, 403)
 
+    def test_panel_exige_permiso_csrf_y_respeta_transiciones(self):
+        self.client.force_login(self.estudiante)
+        codigo = self.enviar().json()["codigo"]
+        bandeja = reverse("bandeja_revision")
+        expediente = reverse("expediente_revision", args=[codigo])
+        self.assertEqual(self.client.get(bandeja).status_code, 403)
+
+        visor = get_user_model().objects.create_user(username="visor", is_staff=True)
+        visor.user_permissions.add(Permission.objects.get(codename="view_solicitud"))
+        self.client.force_login(visor)
+        self.assertFalse(self.client.get(bandeja).json()["puede_revisar"])
+        self.assertEqual(self.client.get(expediente).status_code, 200)
+        self.assertEqual(self.client.post(expediente, {"accion": "iniciar"}).status_code, 403)
+
+        cliente = Client(enforce_csrf_checks=True)
+        sesion = reverse("sesion_revision")
+        token = cliente.get(sesion).json()["csrf"]
+        entrada = {"usuario": "revisor", "clave": "clave-de-revision"}
+        self.assertEqual(cliente.post(sesion, entrada, content_type="application/json").status_code, 403)
+        acceso = cliente.post(sesion, entrada, content_type="application/json", HTTP_X_CSRFTOKEN=token)
+        self.assertEqual(acceso.json()["usuario"], "revisor")
+        self.assertEqual(cliente.get(bandeja, {"q": codigo, "estado": "enviada"}).json()["count"], 1)
+
+        def accion(nombre, **datos):
+            return cliente.post(
+                expediente, {"accion": nombre, **datos},
+                content_type="application/json", HTTP_X_CSRFTOKEN=acceso.json()["csrf"],
+            )
+
+        self.assertEqual(cliente.post(expediente, {"accion": "iniciar"}).status_code, 403)
+        self.assertEqual(accion("aprobar").status_code, 409)
+        self.assertEqual(accion("iniciar").json()["estado_codigo"], "en_revision")
+        self.assertEqual(accion("observar", observacion=" ").status_code, 400)
+        self.assertEqual(accion("aprobar").json()["estado_codigo"], "aprobada")
+
     def test_el_detalle_guia_al_revisor_hasta_la_aprobacion(self):
         self.client.force_login(self.estudiante)
         codigo = self.enviar().json()["codigo"]
@@ -139,6 +174,13 @@ class PrimerTramiteTests(TestCase):
         self.assertRedirects(self.client.post(aprobar), detalle)
         self.assertEqual(Solicitud.objects.get(pk=codigo).estado, "aprobada")
         self.assertNotContains(self.client.get(detalle), aprobar)
+
+    def test_rechaza_motivo_sin_palabras(self):
+        self.client.force_login(self.estudiante)
+        respuesta = self.enviar(motivo="1234 --")
+        self.assertEqual(respuesta.status_code, 400)
+        self.assertIn("Describe el motivo con palabras.", respuesta.json()["motivo"])
+        self.assertFalse(Solicitud.objects.exists())
 
     def test_rechaza_tramite_inactivo_o_motivo_vacio(self):
         self.client.force_login(self.estudiante)

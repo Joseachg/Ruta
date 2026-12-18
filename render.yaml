@@ -18,8 +18,16 @@ services:
         value: "1"
       - key: DATABASE_URL
         sync: false
+      - key: RUTA_PUBLIC_URL
+        sync: false
       - key: RUTA_DATABASE_SSL
         value: "1"
+      - key: RUTA_ANALISIS_SECRET
+        sync: false
+      - key: RUTA_ASISTENCIA_URL
+        sync: false
+      - key: RUTA_ASISTENCIA_TOKEN
+        sync: false
       - key: RUTA_MIGRAR_AL_ARRANCAR
         value: "1"
       - key: RUTA_CARGAR_DEMO
@@ -57,4 +65,6 @@ services:
       - key: GROQ_API_KEY
         sync: false
       - key: RUTA_ASISTENCIA_TOKEN
+        sync: false
+      - key: RUTA_ANALISIS_SECRET
         sync: false

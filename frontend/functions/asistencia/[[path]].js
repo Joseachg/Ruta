@@ -3,6 +3,7 @@ import { destino, errorJson, respuestaPrivada } from '../_ruta.js'
 const rutas = new Map([
   ['/asistencia/clasificar', '/clasificar'],
   ['/asistencia/orientar', '/orientar'],
+  ['/asistencia/analizar', '/analizar'],
 ])
 
 export async function onRequest({ request, env }) {

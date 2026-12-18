@@ -175,3 +175,40 @@ class AdjuntosPrivadosTests(TestCase):
         self.assertEqual(respuesta.status_code, 503)
         self.assertFalse(Solicitud.objects.exists())
         self.assertEqual(list(self.adjuntos.iterdir()), [])
+
+    def test_constancia_exige_archivo_y_rechaza_otro_tramite(self):
+        self.tramite.clave = "constancia-de-estudios-demo"
+        self.tramite.save()
+        respuesta = self.client.post(reverse("solicitudes"), {
+            "tramite": self.tramite.clave, "motivo": "Beca", "intento": str(uuid4()),
+        })
+        self.assertEqual(respuesta.status_code, 400)
+        self.assertIn("adjunto", respuesta.json())
+        ajeno = pdf_de_prueba(b"Solicitud de convalidacion de cursos")
+        self.assertEqual(self.enviar(self.archivo(ajeno)).status_code, 400)
+        self.assertFalse(Solicitud.objects.exists())
+
+    def test_aprobar_emite_una_constancia_privada_y_verificable(self):
+        import hashlib
+        from io import BytesIO
+        from pypdf import PdfReader
+
+        self.tramite.clave = "constancia-de-estudios-demo"
+        self.tramite.save()
+        solicitud = self.enviar(self.archivo()).json()
+        self.assertIsNone(solicitud["constancia"])
+        url = reverse("expediente_revision", args=[solicitud["codigo"]])
+        self.client.force_login(self.revisor)
+        self.assertEqual(self.client.post(url, {"accion": "iniciar"}).status_code, 200)
+        emitida = self.client.post(url, {"accion": "aprobar"}).json()["constancia"]
+        self.assertEqual(self.client.post(url, {"accion": "aprobar"}).status_code, 409)
+        self.client.force_login(self.estudiante)
+        pdf = b"".join(self.client.get(emitida["descarga"]).streaming_content)
+        self.assertIn("SIN VALIDEZ OFICIAL", PdfReader(BytesIO(pdf)).pages[0].extract_text())
+        self.client.force_login(self.otro)
+        self.assertEqual(self.client.get(emitida["descarga"]).status_code, 404)
+        self.client.logout()
+        self.assertIn(self.client.get(emitida["descarga"]).status_code, (401, 403))
+        datos = self.client.get(reverse("verificar_constancia", args=[emitida["id"]])).json()
+        self.assertEqual(set(datos), {"fecha", "sha256"})
+        self.assertEqual(datos["sha256"], hashlib.sha256(pdf).hexdigest())

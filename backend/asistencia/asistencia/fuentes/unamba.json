@@ -49,5 +49,101 @@
         ]
       }
     }
+  },
+  "constancia-matricula": {
+    "nombre": "Constancia de matrícula",
+    "alcance": "Página 218 del PDF, 107 impresa",
+    "fuentes": {
+      "tupa2026": {
+        "titulo": "TUPA de la UNAMBA modificado en 2026 · Resolución Rectoral N.° 405-2026-R-UNAMBA",
+        "url": "https://cdn.www.gob.pe/uploads/document/file/10260369/8338331-tupa-modificada-2026.pdf?v=1783366203#page=218",
+        "ubicacion": "Página 218 del PDF, 107 impresa",
+        "consulta": "2026-12-13"
+      },
+      "pagos": {
+        "titulo": "Portal de pagos virtuales de la UNAMBA",
+        "url": "https://www.unamba.edu.pe/pagos-virtuales/",
+        "ubicacion": "Constancia de Matrícula",
+        "consulta": "2026-12-13"
+      },
+      "grado": {
+        "titulo": "TUPA de la UNAMBA modificado en 2026 · Resolución Rectoral N.° 405-2026-R-UNAMBA",
+        "url": "https://cdn.www.gob.pe/uploads/document/file/10260369/8338331-tupa-modificada-2026.pdf?v=1783366203#page=307",
+        "ubicacion": "Página 307 del PDF, 18 impresa",
+        "consulta": "2026-12-13"
+      }
+    },
+    "temas": {
+      "costo": {
+        "respuesta": "S/ 6,00 por constancia semestral.",
+        "fuentes": [
+          "tupa2026"
+        ]
+      },
+      "requisitos": {
+        "respuesta": "El TUPA pide el comprobante de pago. Para bachiller o título consulta la ficha específica, que exige también solicitud.",
+        "fuentes": [
+          "tupa2026",
+          "grado"
+        ]
+      },
+      "canal": {
+        "respuesta": "Atención presencial o virtual por Servicios Académicos de la UNAMBA.",
+        "fuentes": [
+          "tupa2026"
+        ]
+      },
+      "plazo": {
+        "respuesta": "Tres días hábiles según la ficha del TUPA.",
+        "fuentes": [
+          "tupa2026"
+        ]
+      },
+      "codigo_pago": {
+        "respuesta": "El portal institucional publica 01220 para matrícula.",
+        "fuentes": [
+          "pagos",
+          "tupa2026"
+        ]
+      }
+    }
+  },
+  "convalidacion-de-cursos-demo": {
+    "nombre": "Convalidación de cursos",
+    "alcance": "Página 291 del PDF, 34 impresa",
+    "fuentes": {
+      "tupa2026": {
+        "titulo": "TUPA de la UNAMBA modificado en 2026 · Resolución Rectoral N.° 405-2026-R-UNAMBA",
+        "url": "https://cdn.www.gob.pe/uploads/document/file/10260369/8338331-tupa-modificada-2026.pdf?v=1783366203#page=291",
+        "ubicacion": "Página 291 del PDF, 34 impresa",
+        "consulta": "2026-12-13"
+      }
+    },
+    "temas": {
+      "costo": {
+        "respuesta": "S/ 2,00 por crédito. Confirma con la escuela cuántos créditos corresponden.",
+        "fuentes": [
+          "tupa2026"
+        ]
+      },
+      "requisitos": {
+        "respuesta": "Presenta solicitud y comprobante de pago. Consulta a tu escuela si necesita evidencias académicas adicionales.",
+        "fuentes": [
+          "tupa2026"
+        ]
+      },
+      "canal": {
+        "respuesta": "Atención presencial en Trámite Documentario. La Escuela Profesional evalúa las equivalencias.",
+        "fuentes": [
+          "tupa2026"
+        ]
+      },
+      "plazo": {
+        "respuesta": "Tres días hábiles según la ficha del TUPA.",
+        "fuentes": [
+          "tupa2026"
+        ]
+      }
+    }
   }
 }

@@ -2,6 +2,7 @@ import os
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
+from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
@@ -36,4 +37,5 @@ class Command(BaseCommand):
             cuenta = modelo.objects.create_user(username=nombre, password=clave, is_staff=es_revisor)
             if es_revisor:
                 cuenta.user_permissions.add(permiso)
+        call_command("preparar_portal")
         self.stdout.write(self.style.SUCCESS("Cuentas de demostración listas."))

@@ -35,8 +35,13 @@ def interpretar_pregunta(datos) -> tuple[str, str]:
 
 def orientar(clave: str, pregunta: str) -> dict:
     ficha = cargar_fichas().get(clave)
+    sufijo = SUFIJO
+    if clave == "constancia-matricula":
+        sufijo = SUFIJO.replace("constancia de estudios", "constancia de matricula")
+    elif clave == "convalidacion-de-cursos-demo":
+        sufijo = SUFIJO.replace("constancia de estudios", "convalidacion de (?:cursos|asignaturas)")
     tema = next(
-        (nombre for nombre, patron in PATRONES.items() if re.fullmatch(patron + SUFIJO, normalizar(pregunta))),
+        (nombre for nombre, patron in PATRONES.items() if re.fullmatch(patron + sufijo, normalizar(pregunta))),
         None,
     )
     tramite = None
